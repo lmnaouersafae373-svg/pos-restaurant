@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Castle View">
+<meta name="theme-color" content="#f5c842">
+<title>Castle View POS</title>
+<style>
+/* ════════════════════════════════════════════════
+   CASTLE VIEW POS — Fairmont Level Design
+   Dark luxury with antique gold accents
+   ════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+/* ─── DESIGN TOKENS ─── */
+:root {
+  /* Backgrounds — deep and layered */
+  --bg0: #080909;
+  --bg1: #0d0e10;
+  --bg2: #111214;
+  --bg3: #171819;
+  --bg4: #1e2022;
+  --bg5: #262829;
+
+  /* Gold — antique, warm, restrained */
+  --gold:    #c9a84c;
+  --gold-lt: #e2c97e;
+  --gold-dk: #8a6f2e;
+  --gold-5:  rgba(201,168,76,.05);
+  --gold-10: rgba(201,168,76,.10);
+  --gold-20: rgba(201,168,76,.20);
+  --gold-40: rgba(201,168,76,.40);
+
+  /* Semantic colors — muted, sophisticated */
+  --red:    #c0392b;
+  --red-d:  rgba(192,57,43,.12);
+  --green:  #27ae60;
+  --green-d:rgba(39,174,96,.10);
+  --blue:   #2980b9;
+  --blue-d: rgba(41,128,185,.10);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Tajawal', serif;
+  --font-body:    'Inter', 'Tajawal', sans-serif;
+  --font-ar:      'Tajawal', sans-serif;
+
+  /* Text */
+  --t1: #f5f0e8;   /* warm cream */
+  --t2: #c8bfaa;   /* muted cream */
+  --t3: #7a7060;   /* stone */
+  --t4: #3d3830;   /* dark stone */
+
+  /* Spacing & Radius */
+  --r:  10px;
+  --rs: 7px;
+  --rl: 14px;
+
+  /* Borders — hair-thin gold lines */
+  --border: rgba(201,168,76,.12);
+  --border-hover: rgba(201,168,76,.28);
+
+  /* Shadows */
+  --sh-sm: 0 2px 12px rgba(0,0,0,.4);
+  --sh-md: 0 8px 32px rgba(0,0,0,.5);
+  --sh-lg: 0 20px 60px rgba(0,0,0,.65);
+  --sh-gold: 0 4px 20px rgba(201,168,76,.18);
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-ar);
+  background: var(--bg0);
+  color: var(--t1);
+  direction: rtl;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select, textarea { font-family: inherit; outline: none; }
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gold-20); border-radius: 2px; }
+
+/* ════════════════════════
+   LOGIN
+   ════════════════════════ */
+#loginWrap {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg0);
+  display: flex; align-items: center; justify-content: center;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,.06) 0%, transparent 70%);
+}
+.lbox {
+  width: min(420px, 94vw);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 48px 40px;
+  box-shadow: var(--sh-lg);
+  animation: fadeUp .6s cubic-bezier(.16,1,.3,1);
+}
+.lbrand { text-align: center; margin-bottom: 40px; }
+.lbrand .licon { font-size: 44px; display: block; margin-bottom: 14px; opacity: .9; }
+.lbrand h1 {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 400; letter-spacing: 2px;
+  color: var(--t1); margin-bottom: 6px;
+}
+.lbrand h1 em { color: var(--gold); font-style: normal; }
+.lbrand p { font-size: 12px; color: var(--t3); letter-spacing: 1px; text-transform: uppercase; }
+.lf { margin-bottom: 16px; }
+.lf label { display: block; font-size: 11px; color: var(--t3); margin-bottom: 7px; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; }
+.lf input, .lf select {
+  width: 100%; padding: 13px 16px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--rs); color: var(--t1); font-size: 14px;
+  direction: rtl; transition: border-color .2s, box-shadow .2s;
+}
+.lf input:focus, .lf select:focus { border-color: var(--gold-40); box-shadow: 0 0 0 3px var(--gold-5); }
+.lbtn {
+  width: 100%; padding: 14px; margin-top: 8px;
+  background: transparent;
+  border: 1px solid var(--gold-40);
+  border-radius: var(--rs);
+  color: var(--gold); font-size: 14px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: all .25s;
+}
+.lbtn:hover { background: var(--gold-10); border-color: var(--gold); box-shadow: var(--sh-gold); }
+.lbtn:active { transform: scale(.99); }
+.lerr { color: var(--red); font-size: 12px; text-align: center; margin-top: 10px; display: none; }
+.lhint { text-align: center; margin-top: 16px; font-size: 11px; color: var(--t4); letter-spacing: .5px; }
+
+/* ════════════════════════
+   OFFICE PIN GATE
+   ════════════════════════ */
+#offGate {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,.88); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+}
+#offGate.open { display: flex; }
+.off-gate {
+  width: min(380px, 92vw);
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 32px;
+  box-shadow: var(--sh-lg);
+  animation: fadeUp .4s cubic-bezier(.16,1,.3,1);
+  text-align: center;
+}
+.off-gate-icon { font-size: 40px; margin-bottom: 16px; opacity: .8; }
+.off-gate h2 {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 400; letter-spacing: 1.5px;
+  color: var(--t1); margin-bottom: 6px;
+}
+.off-gate p { font-size: 12px; color: var(--t3); letter-spacing: .5px; margin-bottom: 28px; }
+/* PIN display */
+.pin-display {
+  display: flex; gap: 10px; justify-content: center;
+  margin-bottom: 24px;
+}
+.pin-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1px solid var(--gold-40);
+  background: transparent;
+  transition: all .2s;
+}
+.pin-dot.filled { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(201,168,76,.4); }
+/* PIN numpad */
+.numpad {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-bottom: 16px;
+}
+.np-btn {
+  aspect-ratio: 1; border-radius: 12px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--t1); font-size: 20px; font-weight: 400;
+  cursor: pointer; transition: all .18s;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif;
+}
+.np-btn:hover { background: var(--bg4); border-color: var(--gold-20); }
+.np-btn:active { transform: scale(.93); background: var(--gold-10); }
+.np-btn.np-del { color: var(--t3); font-size: 16px; }
+.np-btn.np-enter {
+  background: var(--gold-10); border-color: var(--gold-40); color: var(--gold);
+  font-size: 13px; letter-spacing: 1px; font-weight: 500;
+}
+.np-btn.np-enter:hover { background: var(--gold-20); }
+.off-gate-err { color: var(--red); font-size: 12px; margin-bottom: 10px; display: none; }
+.off-gate-cancel {
+  width: 100%; padding: 10px; background: transparent;
+  border: 1px solid var(--border); border-radius: var(--rs);
+  color: var(--t3); font-size: 12px; letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.off-gate-cancel:hover { border-color: var(--border-hover); color: var(--t2); }
+
+/* ════════════════════════
+   APP SHELL
+   ════════════════════════ */
+#app { display: none; height: 100dvh; flex-direction: row; }
+
+/* ─── SIDEBAR ─── */
+.sb {
+  width: 72px; min-width: 72px;
+  background: var(--bg1);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 0; overflow: hidden; flex-shrink: 0; z-index: 100;
+}
+.sb-logo {
+  width: 42px; height: 42px;
+  background: var(--gold-10); border: 1px solid var(--gold-20);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 22px; flex-shrink: 0;
+}
+.sbn {
+  width: 50px; height: 54px; border-radius: 12px;
+  border: none; background: transparent; color: var(--t3);
+  cursor: pointer; font-size: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; transition: all .2s; margin-bottom: 3px;
+  position: relative; -webkit-tap-highlight-color: transparent;
+}
+.sbn:hover { background: var(--bg3); color: var(--t2); }
+.sbn.act {
+  background: var(--gold-10); color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold-20);
+}
+.sbn .sl { font-size: 9px; font-weight: 500; color: inherit; line-height: 1; letter-spacing: .3px; }
+.sbn .dot {
+  position: absolute; top: 8px; right: 8px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); border: 1.5px solid var(--bg1); display: none;
+}
+.sbn .dot.on { display: block; }
+.sb-bot {
+  margin-top: auto; display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+  padding: 14px 0 8px; border-top: 1px solid var(--border); width: 100%;
+}
+.sb-av {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--gold-10); border: 1px solid var(--gold-20);
+  color: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s;
+}
+.sb-av:hover { background: var(--gold-20); }
+
+/* ─── MAIN ─── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  height: 60px; background: var(--bg1); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 20px; gap: 14px; flex-shrink: 0;
+}
+.tb-brand { flex-shrink: 0; }
+.tb-brand .tbn {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 400; letter-spacing: 1.5px; color: var(--t1); line-height: 1.2;
+}
+.tb-brand .tbn em { color: var(--gold); font-style: normal; }
+.tb-brand .tbs { font-size: 10px; color: var(--t3); letter-spacing: .8px; text-transform: uppercase; margin-top: 2px; }
+.tb-search {
+  flex: 1; max-width: 320px; position: relative; margin: 0 10px;
+}
+.tb-search input {
+  width: 100%; padding: 8px 36px 8px 14px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--t1); font-size: 13px; direction: rtl;
+  transition: border-color .2s;
+}
+.tb-search input:focus { border-color: var(--gold-40); }
+.tb-search input::placeholder { color: var(--t3); }
+.tb-search .si { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--t3); font-size: 13px; pointer-events: none; }
+.tb-r { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.tb-clk .tc-time { font-size: 18px; font-weight: 600; color: var(--gold); line-height: 1; direction: ltr; font-family: 'Inter', sans-serif; }
+.tb-clk .tc-date { font-size: 10px; color: var(--t3); letter-spacing: .3px; }
+.tb-langsel {
+  padding: 6px 10px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 7px; color: var(--t2); font-size: 11px; cursor: pointer; direction: ltr;
+}
+.tb-langsel:focus { border-color: var(--gold-40); }
+
+/* ─── CONTENT ─── */
+.ca { flex: 1; overflow: hidden; position: relative; }
+.page { display: none; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; }
+.page.act { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ════════════════════════
+   ORDERS PAGE
+   ════════════════════════ */
+.ord-wrap {
+  display: grid; grid-template-columns: 390px 1fr;
+  height: 100%; width: 100%; direction: ltr;
+}
+.ord-wrap > * { direction: rtl; }
+
+/* ─── CART ─── */
+.cart-panel {
+  display: flex; flex-direction: column;
+  background: var(--bg1); border-left: 1px solid var(--border);
+  overflow: hidden; position: relative;
+}
+
+/* Cart header */
+.cart-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.cart-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.cart-title {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 400; letter-spacing: 1px; color: var(--t1);
+  display: flex; align-items: center; gap: 10px;
+}
+/* 🌹 Rose badge — signature design element */
+.cart-rose {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+}
+.cart-rose .rose-icon {
+  font-size: 20px; filter: drop-shadow(0 0 6px rgba(201,168,76,.3));
+  transition: transform .3s ease;
+}
+.cart-panel:hover .cart-rose .rose-icon { transform: rotate(10deg) scale(1.05); }
+.cart-badge {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 18px; height: 18px; border-radius: 9px;
+  background: var(--gold); color: var(--bg0);
+  font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--bg1); padding: 0 4px;
+  transition: transform .2s;
+}
+.cart-badge.pop { transform: scale(1.3); }
+.cart-ord-num { font-size: 11px; color: var(--t3); letter-spacing: .5px; }
+.cart-ord-num span { color: var(--gold); font-weight: 500; }
+
+/* Type buttons */
+.ct-btns { display: flex; gap: 7px; margin-bottom: 10px; }
+.ctb {
+  flex: 1; padding: 9px 8px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: transparent;
+  color: var(--t3); font-size: 12px; font-weight: 500;
+  letter-spacing: .5px; cursor: pointer; transition: all .18s;
+  text-align: center;
+}
+.ctb.act { background: var(--gold-10); border-color: var(--gold-40); color: var(--gold); }
+.ctb:hover:not(.act) { border-color: var(--border-hover); color: var(--t2); }
+
+/* Table select */
+.cart-tbl-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.cart-tbl-sel {
+  flex: 1; padding: 9px 12px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--rs); color: var(--gold); font-size: 13px; direction: rtl;
+  transition: border-color .2s;
+}
+.cart-tbl-sel:focus { border-color: var(--gold-40); }
+.cart-pax {
+  width: 68px; padding: 9px 8px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--rs); color: var(--t1); font-size: 13px; text-align: center;
+}
+.cart-meta { font-size: 11px; color: var(--t3); display: flex; align-items: center; gap: 6px; }
+.cart-meta span { color: var(--gold-lt); }
+.cm-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 5px var(--green); flex-shrink: 0; }
+
+/* Cart items */
+.cart-list { flex: 1; overflow-y: auto; padding: 10px 16px; }
+.c-empty {
+  height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  opacity: .35;
+}
+.c-empty-i { font-size: 40px; }
+.c-empty-t { font-size: 13px; color: var(--t3); letter-spacing: .5px; }
+
+.ci-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 0; border-bottom: 1px solid var(--border);
+  transition: background .15s;
+}
+.ci-row:last-child { border-bottom: none; }
+.ci-em { font-size: 24px; flex-shrink: 0; width: 34px; text-align: center; }
+.ci-info { flex: 1; min-width: 0; }
+.ci-name { font-size: 14px; font-weight: 500; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-unit { font-size: 11px; color: var(--t3); margin-top: 1px; direction: ltr; text-align: right; font-family: 'Inter', sans-serif; }
+.ci-note { font-size: 11px; color: var(--gold); margin-top: 2px; }
+.ci-qty { display: flex; align-items: center; gap: 8px; }
+.qb {
+  width: 26px; height: 26px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg2);
+  color: var(--t2); font-size: 16px; font-weight: 400;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .15s; -webkit-tap-highlight-color: transparent;
+}
+.qb:active { transform: scale(.9); border-color: var(--gold-40); color: var(--gold); }
+.qn { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; font-family: 'Inter', sans-serif; color: var(--t1); }
+.ci-total {
+  font-size: 14px; font-weight: 500; color: var(--t1);
+  min-width: 58px; text-align: left; direction: ltr;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Totals */
+.cart-tots { padding: 12px 20px; border-top: 1px solid var(--border); flex-shrink: 0; }
+.tr { display: flex; justify-content: space-between; font-size: 12px; color: var(--t3); padding: 3px 0; }
+.tr .ta { direction: ltr; font-family: 'Inter', sans-serif; color: var(--t2); }
+.tr-grand { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; }
+.trg-l {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 400; letter-spacing: 1px; color: var(--t2);
+}
+.trg-v {
+  font-family: 'Inter', sans-serif;
+  font-size: 26px; font-weight: 300; color: var(--gold); letter-spacing: -1px; direction: ltr;
+}
+
+/* Cash calc */
+.cash-box {
+  margin: 0 16px 10px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 12px 14px;
+}
+.cb-lbl { font-size: 10px; color: var(--t3); font-weight: 500; margin-bottom: 8px; letter-spacing: .8px; text-transform: uppercase; }
+.cb-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.cb-inp {
+  flex: 1; padding: 9px 12px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--rs); color: var(--t1); font-size: 15px;
+  font-family: 'Inter', sans-serif; direction: ltr; text-align: right;
+  transition: border-color .2s;
+}
+.cb-inp:focus { border-color: var(--gold-40); }
+.cb-chg {
+  padding: 9px 12px; border-radius: var(--rs);
+  background: var(--green-d); border: 1px solid rgba(39,174,96,.2);
+  color: var(--green); font-size: 12px; font-weight: 500;
+  min-width: 76px; text-align: center; display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif;
+}
+.cb-chg.neg { background: var(--red-d); border-color: rgba(192,57,43,.2); color: var(--red); }
+.cb-quick { display: flex; gap: 5px; }
+.cbq {
+  flex: 1; padding: 6px 3px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--t3); font-size: 12px;
+  cursor: pointer; text-align: center; transition: all .15s;
+  font-family: 'Inter', sans-serif;
+}
+.cbq:active { border-color: var(--gold-40); color: var(--gold); }
+
+/* Printers */
+.prt-row { display: flex; gap: 5px; padding: 0 16px 8px; flex-shrink: 0; }
+.prb {
+  flex: 1; padding: 7px 3px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: transparent; color: var(--t3);
+  font-size: 10px; cursor: pointer; text-align: center; transition: all .15s;
+  letter-spacing: .3px;
+}
+.prb.on { border-color: var(--gold-20); color: var(--gold); background: var(--gold-5); }
+
+/* Cart actions */
+.cart-acts { display: flex; gap: 7px; padding: 0 16px 10px; flex-shrink: 0; }
+.cart-acts .btn { flex: 1; justify-content: center; padding: 10px 6px; font-size: 12px; }
+
+/* PAY BUTTON — the signature element */
+.pay-big {
+  width: calc(100% - 32px); margin: 0 16px 18px;
+  padding: 17px;
+  background: transparent;
+  border: 1px solid var(--gold-40);
+  border-radius: var(--r);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;
+  cursor: pointer; transition: all .3s;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  position: relative; overflow: hidden;
+}
+.pay-big::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--gold-10) 0%, transparent 60%);
+  opacity: 0; transition: opacity .3s;
+}
+.pay-big:hover { border-color: var(--gold); box-shadow: var(--sh-gold); }
+.pay-big:hover::before { opacity: 1; }
+.pay-big:active { transform: scale(.99); }
+.pay-big .pbc { font-size: 11px; color: var(--gold-dk); letter-spacing: 1px; font-family: 'Inter', sans-serif; font-weight: 500; }
+
+/* Auto print info */
+.auto-print-bar {
+  padding: 6px 16px; font-size: 10px; color: var(--t3);
+  display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+  letter-spacing: .3px;
+}
+.auto-print-bar span { color: var(--gold); }
+
+/* ─── MENU PANEL ─── */
+.menu-panel { display: flex; flex-direction: column; background: var(--bg0); overflow: hidden; }
+
+/* Categories */
+.menu-cats {
+  display: flex; gap: 8px; padding: 14px 16px;
+  overflow-x: auto; flex-shrink: 0; border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.menu-cats::-webkit-scrollbar { display: none; }
+.mcat {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--t3); font-size: 12px; font-weight: 400;
+  letter-spacing: .5px; cursor: pointer; white-space: nowrap;
+  transition: all .2s; flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.mcat:hover { border-color: var(--border-hover); color: var(--t2); }
+.mcat.act { background: var(--gold-10); border-color: var(--gold-40); color: var(--gold); }
+.mcat-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* Menu grid */
+.menu-grid {
+  flex: 1; overflow-y: auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px; align-content: start;
+}
+
+/* Menu item card — luxury style */
+.mi {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden; cursor: pointer;
+  transition: border-color .25s, transform .25s, box-shadow .25s;
+  position: relative;
+}
+.mi:hover { border-color: var(--gold-20); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.4), var(--sh-gold); }
+.mi:active { transform: scale(.97); }
+.mi-img {
+  width: 100%; aspect-ratio: 4/3;
+  background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; overflow: hidden; position: relative;
+}
+.mi-img img { width: 100%; height: 100%; object-fit: cover; }
+.mi-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,9,9,.7) 0%, transparent 60%);
+}
+.mi-badge {
+  position: absolute; top: 8px; right: 8px;
+  padding: 3px 8px; background: var(--gold-10);
+  border: 1px solid var(--gold-20); border-radius: 10px;
+  font-size: 9px; color: var(--gold); letter-spacing: .5px; text-transform: uppercase;
+}
+.mi-bot { padding: 10px 12px; }
+.mi-nm { font-size: 13px; font-weight: 400; color: var(--t1); margin-bottom: 6px; line-height: 1.3; }
+.mi-row { display: flex; align-items: center; justify-content: space-between; }
+.mi-pr {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 300; color: var(--gold); letter-spacing: .5px;
+}
+.mi-add {
+  width: 28px; height: 28px; border-radius: 7px;
+  border: 1px solid var(--gold-20); background: transparent;
+  color: var(--gold); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s; -webkit-tap-highlight-color: transparent;
+}
+.mi-add:active { background: var(--gold-20); transform: scale(.9); }
+
+/* ════════════════════════
+   TABLES
+   ════════════════════════ */
+.tables-page { padding: 20px; }
+.tables-legend { display: flex; gap: 20px; align-items: center; margin-bottom: 4px; }
+.tleg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--t3); letter-spacing: .5px; }
+.tleg-dot { width: 7px; height: 7px; border-radius: 50%; }
+.tables-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.tc {
+  aspect-ratio: 1; border-radius: var(--r);
+  border: 1px solid var(--border); background: var(--bg2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; cursor: pointer; transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tc:hover { border-color: var(--border-hover); transform: scale(1.03); }
+.tc:active { transform: scale(.96); }
+.tc.free { border-color: rgba(39,174,96,.25); }
+.tc.busy { border-color: rgba(192,57,43,.3); background: rgba(192,57,43,.04); }
+.tc.res  { border-color: var(--gold-20); }
+.tc-n { font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 300; color: var(--t1); }
+.tc-s { font-size: 10px; font-weight: 400; padding: 2px 8px; border-radius: 8px; letter-spacing: .3px; }
+.free .tc-s { background: var(--green-d); color: var(--green); }
+.busy .tc-s { background: var(--red-d); color: var(--red); }
+.res  .tc-s { background: var(--gold-5); color: var(--gold); }
+.tc-a { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--gold); font-weight: 400; }
+.tc-it { font-size: 9px; color: var(--t3); }
+
+/* ════════════════════════
+   KDS
+   ════════════════════════ */
+.kds-page { padding: 20px; }
+.kds-stats { display: flex; gap: 12px; margin-bottom: 20px; }
+.ks {
+  flex: 1; padding: 14px 16px; border-radius: var(--r);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg1);
+}
+.ks.kno { border-color: var(--gold-20); background: var(--gold-5); }
+.ks.kpr { border-color: rgba(41,128,185,.2); background: var(--blue-d); }
+.ks.krd { border-color: rgba(39,174,96,.2); background: var(--green-d); }
+.ks-ico { font-size: 20px; }
+.ks-lbl { font-size: 12px; color: var(--t3); letter-spacing: .3px; }
+.ks.kno .ks-lbl { color: var(--gold); }
+.ks.kpr .ks-lbl { color: var(--blue); }
+.ks.krd .ks-lbl { color: var(--green); }
+.ks-num { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 300; margin-right: auto; }
+.ks.kno .ks-num { color: var(--gold); }
+.ks.kpr .ks-num { color: var(--blue); }
+.ks.krd .ks-num { color: var(--green); }
+.kds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.kc {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: var(--rl); overflow: hidden; animation: fadeUp .3s ease;
+}
+.kc.kno { border-color: var(--gold-20); }
+.kc.kpr { border-color: rgba(41,128,185,.2); }
+.kc.krd { border-color: rgba(39,174,96,.2); }
+.kc-hd { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.kc-id { font-family: var(--font-display); font-size: 17px; font-weight: 400; letter-spacing: .5px; }
+.kc-tbl { font-size: 11px; color: var(--t3); margin-top: 2px; }
+.kc-bdg { padding: 4px 10px; border-radius: 10px; font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; }
+.kno .kc-bdg { background: var(--gold-10); color: var(--gold); border: 1px solid var(--gold-20); }
+.kpr .kc-bdg { background: var(--blue-d); color: var(--blue); border: 1px solid rgba(41,128,185,.2); }
+.krd .kc-bdg { background: var(--green-d); color: var(--green); border: 1px solid rgba(39,174,96,.2); }
+.kc-tmr { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--red); margin-top: 2px; }
+.kc-items { padding: 10px 16px; }
+.kc-it { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.kc-it:last-child { border-bottom: none; }
+.kc-q {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--bg3); font-weight: 600; color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0; font-family: 'Inter', sans-serif;
+}
+.kc-in { font-size: 13px; font-weight: 400; }
+.kc-nt { font-size: 11px; color: var(--gold); margin-top: 2px; }
+.kc-ft { padding: 10px 16px; border-top: 1px solid var(--border); }
+.kc-adv {
+  width: 100%; padding: 10px; border-radius: var(--rs);
+  border: 1px solid; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all .2s; letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.kno .kc-adv { border-color: var(--gold-20); color: var(--gold); background: transparent; }
+.kno .kc-adv:hover { background: var(--gold-10); }
+.kpr .kc-adv { border-color: rgba(41,128,185,.2); color: var(--blue); background: transparent; }
+.kpr .kc-adv:hover { background: var(--blue-d); }
+.krd .kc-adv { border-color: rgba(39,174,96,.2); color: var(--green); background: transparent; }
+.krd .kc-adv:hover { background: var(--green-d); }
+
+/* ════════════════════════
+   DASHBOARD
+   ════════════════════════ */
+.dash-page { padding: 20px; }
+.dash-ph {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 22px; flex-wrap: wrap; gap: 10px;
+}
+.dash-ph h1 {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 300; letter-spacing: 1.5px; color: var(--t1);
+}
+.dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.ds {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: var(--rl); padding: 18px; position: relative; overflow: hidden;
+  transition: border-color .2s;
+}
+.ds::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-20), transparent);
+}
+.ds-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.ds-ico { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.ds-ico.g { background: var(--gold-5); border: 1px solid var(--gold-10); }
+.ds-ico.r { background: var(--red-d); border: 1px solid rgba(192,57,43,.15); }
+.ds-ico.ge { background: var(--green-d); border: 1px solid rgba(39,174,96,.15); }
+.ds-ico.b { background: var(--blue-d); border: 1px solid rgba(41,128,185,.15); }
+.ds-chg { font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 9px; letter-spacing: .3px; font-family: 'Inter', sans-serif; }
+.ds-chg.up { background: var(--green-d); color: var(--green); }
+.ds-chg.dn { background: var(--red-d); color: var(--red); }
+.ds-val { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 300; color: var(--t1); margin-bottom: 4px; letter-spacing: -1px; direction: ltr; }
+.ds-lbl { font-size: 11px; color: var(--t3); letter-spacing: .3px; }
+.spark { height: 36px; margin-top: 10px; }
+.spark svg { width: 100%; height: 100%; }
+.dash-grid { display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+.dl { display: flex; flex-direction: column; gap: 16px; }
+.dr { display: flex; flex-direction: column; gap: 16px; }
+
+/* ════════════════════════
+   CARDS (shared)
+   ════════════════════════ */
+.card { background: var(--bg1); border: 1px solid var(--border); border-radius: var(--rl); }
+.ch {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ct {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 400; letter-spacing: .8px; color: var(--t1);
+  display: flex; align-items: center; gap: 8px;
+}
+.cb { padding: 14px 18px; }
+
+/* ─── DATA TABLE ─── */
+.dtbl { width: 100%; border-collapse: collapse; }
+.dtbl th {
+  padding: 10px 14px; text-align: right;
+  font-size: 10px; font-weight: 500; color: var(--t3);
+  text-transform: uppercase; letter-spacing: .8px;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+}
+.dtbl td { padding: 12px 14px; font-size: 12px; color: var(--t2); border-bottom: 1px solid var(--border); vertical-align: middle; }
+.dtbl tr:last-child td { border-bottom: none; }
+.dtbl tr:hover td { background: var(--gold-5); }
+
+/* ─── BADGES ─── */
+.badge { padding: 3px 9px; border-radius: 9px; font-size: 10px; font-weight: 500; letter-spacing: .3px; display: inline-flex; align-items: center; }
+.b-gold  { background: var(--gold-5);  color: var(--gold);  border: 1px solid var(--gold-10);  }
+.b-green { background: var(--green-d); color: var(--green); border: 1px solid rgba(39,174,96,.15); }
+.b-red   { background: var(--red-d);   color: var(--red);   border: 1px solid rgba(192,57,43,.15); }
+.b-blue  { background: var(--blue-d);  color: var(--blue);  border: 1px solid rgba(41,128,185,.15); }
+
+/* ════════════════════════
+   BUTTONS
+   ════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: var(--rs);
+  border: 1px solid transparent;
+  cursor: pointer; font-size: 12px; font-weight: 500;
+  letter-spacing: .5px; transition: all .2s; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(.98); }
+.btn-gold {
+  background: transparent; color: var(--gold);
+  border-color: var(--gold-40);
+}
+.btn-gold:hover { background: var(--gold-10); }
+.btn-out {
+  background: transparent; color: var(--t3);
+  border-color: var(--border);
+}
+.btn-out:hover { border-color: var(--border-hover); color: var(--t2); }
+.btn-gh {
+  background: var(--bg3); color: var(--t2);
+  border-color: var(--border);
+}
+.btn-gh:hover { color: var(--t1); border-color: var(--border-hover); }
+.btn-red { background: transparent; color: var(--red); border-color: rgba(192,57,43,.3); }
+.btn-sm { padding: 6px 12px; font-size: 11px; }
+.btn-xs { padding: 4px 9px; font-size: 10px; }
+
+/* ════════════════════════
+   OFFICE TABS
+   ════════════════════════ */
+.off-tabs {
+  display: flex; gap: 3px; padding: 0 20px;
+  border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.off-tabs::-webkit-scrollbar { display: none; }
+.otab {
+  padding: 11px 16px; border: none; background: transparent;
+  color: var(--t3); font-size: 12px; font-weight: 400;
+  letter-spacing: .5px; cursor: pointer;
+  border-bottom: 1px solid transparent; margin-bottom: -1px;
+  transition: all .2s; white-space: nowrap;
+}
+.otab.act { color: var(--gold); border-bottom-color: var(--gold); }
+.otab:hover:not(.act) { color: var(--t2); }
+.osec { display: none; padding: 0 20px 24px; }
+.osec.act { display: block; }
+
+/* Bar chart */
+.bar-item { margin-bottom: 12px; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--t2); margin-bottom: 5px; }
+.bar-tr { height: 4px; background: var(--bg4); border-radius: 2px; overflow: hidden; }
+.bar-fi { height: 100%; background: linear-gradient(90deg, var(--gold-dk), var(--gold)); border-radius: 2px; transition: width 1.2s ease; }
+
+/* Invoice actions */
+.inv-acts { display: flex; gap: 4px; align-items: center; }
+.inv-vbtn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; color: var(--t2); font-size: 11px; cursor: pointer; transition: all .15s; }
+.inv-vbtn:hover { border-color: var(--gold-20); color: var(--gold); }
+.inv-pbtn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; background: var(--blue-d); border: 1px solid rgba(41,128,185,.2); border-radius: 6px; color: var(--blue); font-size: 11px; cursor: pointer; transition: all .15s; }
+.inv-pbtn:hover { background: var(--blue); color: #fff; }
+.inv-ebtn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; background: transparent; border: 1px dashed var(--border); color: var(--t4); font-size: 12px; cursor: pointer; transition: all .25s; }
+.inv-ebtn:hover { border-style: solid; border-color: var(--gold-20); color: var(--gold); background: var(--gold-5); }
+.inv-content { font-family: 'Courier New', monospace; font-size: 12px; line-height: 2; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; max-height: 280px; overflow-y: auto; color: var(--t1); white-space: pre; outline: none; transition: border-color .2s; }
+.inv-content[contenteditable="true"] { border-color: var(--gold-40); background: var(--bg1); }
+
+/* ════════════════════════
+   SHIFTS
+   ════════════════════════ */
+.shifts-page { padding: 20px; }
+.shift-card { background: var(--bg1); border: 1px solid var(--border); border-radius: var(--rl); padding: 16px; transition: border-color .2s; }
+.shift-card:hover { border-color: var(--border-hover); }
+.shift-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.shift-ei { display: flex; align-items: center; gap: 10px; }
+.shift-av { width: 38px; height: 38px; border-radius: 10px; background: var(--gold-10); border: 1px solid var(--gold-20); color: var(--gold); font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+.shift-nm { font-size: 14px; font-weight: 500; }
+.shift-rl { font-size: 11px; color: var(--t3); margin-top: 2px; letter-spacing: .3px; }
+.sib { padding: 7px 14px; border-radius: var(--rs); border: 1px solid; font-size: 11px; font-weight: 500; cursor: pointer; transition: all .2s; letter-spacing: .5px; text-transform: uppercase; }
+.sib.in  { border-color: rgba(39,174,96,.25);  color: var(--green); background: transparent; }
+.sib.out { border-color: rgba(192,57,43,.25); color: var(--red);   background: transparent; }
+.sib.in:hover  { background: var(--green-d); }
+.sib.out:hover { background: var(--red-d); }
+.shift-times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stbox { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--rs); padding: 9px 11px; text-align: center; }
+.stb-l { font-size: 10px; color: var(--t3); margin-bottom: 4px; letter-spacing: .5px; text-transform: uppercase; }
+.stb-v { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: var(--t1); direction: ltr; }
+.sdur { background: var(--gold-5); border: 1px solid var(--gold-10); border-radius: var(--rs); padding: 9px 11px; text-align: center; margin-top: 8px; }
+.sdur-l { font-size: 10px; color: var(--t3); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .5px; }
+.sdur-v { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 300; color: var(--gold); letter-spacing: 1px; }
+
+/* ════════════════════════
+   MENU MANAGEMENT
+   ════════════════════════ */
+.mgmt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
+.mgc { background: var(--bg1); border: 1px solid var(--border); border-radius: var(--rl); overflow: hidden; transition: border-color .2s; }
+.mgc:hover { border-color: var(--border-hover); }
+.mgi-w { position: relative; height: 100px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 44px; overflow: hidden; }
+.mgi-w img { width: 100%; height: 100%; object-fit: cover; }
+.mgo { position: absolute; inset: 0; background: rgba(8,9,9,.75); display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity .2s; }
+.mgc:hover .mgo { opacity: 1; }
+.mgi { padding: 12px 14px; }
+.mgi-n { font-size: 13px; font-weight: 400; margin-bottom: 4px; }
+.mgi-p { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 300; color: var(--gold); margin-bottom: 10px; letter-spacing: .5px; }
+.tog { display: flex; align-items: center; gap: 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tsw { width: 32px; height: 17px; border-radius: 8px; background: var(--bg5); border: 1px solid var(--border); position: relative; transition: all .2s; }
+.tsw.on { background: var(--green); border-color: var(--green); }
+.tk { position: absolute; top: 2px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.tsw.on .tk { transform: translateX(-15px); }
+.tl { font-size: 11px; color: var(--t3); letter-spacing: .3px; }
+
+/* ════════════════════════
+   EMPLOYEES
+   ════════════════════════ */
+.eav { width: 30px; height: 30px; border-radius: 8px; background: var(--gold-10); border: 1px solid var(--gold-20); color: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 13px; }
+.rtag { padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 500; letter-spacing: .3px; }
+.ra { background: var(--red-d); color: var(--red); border: 1px solid rgba(192,57,43,.15); }
+.rm { background: rgba(155,89,182,.08); color: #9b59b6; border: 1px solid rgba(155,89,182,.15); }
+.rc { background: var(--blue-d); color: var(--blue); border: 1px solid rgba(41,128,185,.15); }
+.rw { background: var(--green-d); color: var(--green); border: 1px solid rgba(39,174,96,.15); }
+.rk { background: var(--gold-5); color: var(--gold); border: 1px solid var(--gold-10); }
+
+/* ════════════════════════
+   CUSTOMERS
+   ════════════════════════ */
+.cust-card { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--bg1); border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 10px; transition: border-color .2s; }
+.cust-card:hover { border-color: var(--border-hover); }
+.cuav { width: 42px; height: 42px; border-radius: 11px; background: var(--gold-10); border: 1px solid var(--gold-20); color: var(--gold); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 16px; }
+.cu-nm { font-size: 14px; font-weight: 500; }
+.cu-ph { font-size: 12px; color: var(--t3); direction: ltr; font-family: 'Inter', sans-serif; }
+.cu-nt { font-size: 11px; color: var(--gold); margin-top: 3px; }
+.pts-tag { padding: 4px 10px; border-radius: 10px; background: var(--gold-5); color: var(--gold); font-size: 11px; font-weight: 400; border: 1px solid var(--gold-10); white-space: nowrap; font-family: 'Inter', sans-serif; letter-spacing: .3px; }
+.loyalty-bar { height: 3px; background: var(--bg4); border-radius: 2px; overflow: hidden; margin-top: 6px; }
+.loyalty-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dk), var(--gold)); border-radius: 2px; transition: width 1s ease; }
+.loyalty-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 10px; font-size: 10px; font-weight: 400; letter-spacing: .3px; }
+.lb-bronze  { background: rgba(180,120,60,.1);  color: #c87941; border: 1px solid rgba(180,120,60,.2); }
+.lb-silver  { background: rgba(180,180,200,.08); color: #b0b0c8; border: 1px solid rgba(180,180,200,.15); }
+.lb-gold    { background: var(--gold-5);          color: var(--gold); border: 1px solid var(--gold-10); }
+.lb-platinum{ background: rgba(100,200,255,.08);  color: #64c8ff; border: 1px solid rgba(100,200,255,.15); }
+
+/* ════════════════════════
+   SETTINGS
+   ════════════════════════ */
+.set-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sff { margin-bottom: 14px; }
+.sff label { display: block; font-size: 10px; color: var(--t3); margin-bottom: 6px; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; }
+.sff input, .sff select {
+  width: 100%; padding: 10px 13px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--rs); color: var(--t1); font-size: 13px; direction: rtl;
+  transition: border-color .2s;
+}
+.sff input:focus, .sff select:focus { border-color: var(--gold-40); box-shadow: 0 0 0 3px var(--gold-5); }
+.printer-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.printer-row:last-child { border-bottom: none; }
+
+/* ════════════════════════
+   RESERVATIONS
+   ════════════════════════ */
+.res-page { padding: 20px; }
+.res-card { background: var(--bg1); border: 1px solid var(--border); border-radius: var(--rl); padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; transition: border-color .2s; }
+.res-card:hover { border-color: var(--border-hover); }
+.res-card.upcoming { border-color: var(--gold-10); }
+.res-card.now { border-color: rgba(39,174,96,.2); background: rgba(39,174,96,.03); }
+.res-av { width: 42px; height: 42px; border-radius: 11px; background: var(--gold-5); border: 1px solid var(--gold-10); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.res-name { font-size: 14px; font-weight: 500; }
+.res-meta { font-size: 11px; color: var(--t3); margin-top: 3px; letter-spacing: .2px; }
+.res-time-badge { padding: 4px 12px; border-radius: 10px; font-size: 11px; font-weight: 400; background: var(--gold-5); color: var(--gold); border: 1px solid var(--gold-10); white-space: nowrap; font-family: 'Inter', sans-serif; letter-spacing: .3px; }
+.res-time-badge.now-badge { background: var(--green-d); color: var(--green); border-color: rgba(39,174,96,.2); }
+
+/* ════════════════════════
+   ACTIVITY LOG
+   ════════════════════════ */
+.log-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.log-row:last-child { border-bottom: none; }
+.log-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.ld-pay { background: var(--green); }
+.ld-disc { background: var(--gold); }
+.ld-del { background: var(--red); }
+.ld-edit { background: var(--blue); }
+.ld-login { background: #9b59b6; }
+.log-msg { font-size: 13px; font-weight: 400; flex: 1; }
+.log-sub { font-size: 11px; color: var(--t3); margin-top: 2px; }
+.log-time { font-size: 10px; color: var(--t4); white-space: nowrap; font-family: 'Inter', sans-serif; }
+
+/* ════════════════════════
+   WHATSAPP
+   ════════════════════════ */
+.wa-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; background: rgba(37,211,102,.07); border: 1px solid rgba(37,211,102,.2); border-radius: 7px; color: #25d366; font-size: 11px; cursor: pointer; transition: all .2s; }
+.wa-btn:hover { background: rgba(37,211,102,.15); }
+
+/* ════════════════════════
+   EOD
+   ════════════════════════ */
+.eod-section { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--rl); padding: 18px; margin-bottom: 14px; }
+.eod-title { font-family: var(--font-display); font-size: 16px; font-weight: 400; letter-spacing: .8px; margin-bottom: 14px; color: var(--t1); }
+.eod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.eod-stat { background: var(--bg1); border: 1px solid var(--border); border-radius: var(--rs); padding: 13px; text-align: center; }
+.eod-val { font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 300; color: var(--gold); direction: ltr; }
+.eod-lbl { font-size: 10px; color: var(--t3); margin-top: 4px; letter-spacing: .5px; text-transform: uppercase; }
+
+/* ════════════════════════
+   TABLE ORDER MODAL
+   ════════════════════════ */
+.toi { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.toi:last-child { border-bottom: none; }
+.toi-em { font-size: 24px; flex-shrink: 0; }
+.toi-n { flex: 1; font-size: 13px; font-weight: 400; }
+.toi-q { font-size: 12px; color: var(--t3); font-family: 'Inter', sans-serif; }
+.toi-p { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: var(--gold); direction: ltr; }
+
+/* ════════════════════════
+   MODAL
+   ════════════════════════ */
+.ov {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.85); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.ov.open { display: flex; }
+.mdl {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: 18px; width: min(500px, 100%);
+  max-height: 92dvh; overflow-y: auto;
+  animation: fadeUp .3s cubic-bezier(.16,1,.3,1);
+  box-shadow: var(--sh-lg);
+}
+.mh {
+  padding: 20px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; background: var(--bg1); z-index: 1;
+}
+.mt { font-family: var(--font-display); font-size: 18px; font-weight: 400; letter-spacing: .8px; }
+.mx {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--t3); cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; transition: all .15s;
+}
+.mx:hover { border-color: var(--red); color: var(--red); }
+.mb { padding: 20px 22px; }
+.mchip {
+  display: inline-flex; align-items: center;
+  padding: 6px 13px; margin: 3px;
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 15px; font-size: 12px; cursor: pointer; color: var(--t3);
+  transition: all .15s; letter-spacing: .3px;
+}
+.mchip:active, .mchip.sel { border-color: var(--gold-40); color: var(--gold); background: var(--gold-5); }
+.pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+.pm {
+  padding: 14px; border: 1px solid var(--border); border-radius: var(--rs);
+  background: transparent; color: var(--t3); cursor: pointer;
+  font-size: 13px; font-weight: 400; text-align: center;
+  transition: all .2s; letter-spacing: .3px;
+}
+.pm:active, .pm.sel { border-color: var(--gold-40); color: var(--gold); background: var(--gold-5); }
+
+/* ════════════════════════
+   TOAST
+   ════════════════════════ */
+.tsts { position: fixed; bottom: 22px; left: 22px; z-index: 9998; display: flex; flex-direction: column; gap: 7px; pointer-events: none; }
+.tst {
+  padding: 11px 16px; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: var(--r);
+  font-size: 12px; font-weight: 400; color: var(--t1);
+  box-shadow: var(--sh-md); max-width: 300px;
+  animation: fadeUp .22s ease, tout .22s ease 2.78s forwards;
+  letter-spacing: .3px;
+}
+@keyframes tout { to { opacity: 0; transform: translateY(8px); } }
+
+/* ════════════════════════
+   PRINT
+   ════════════════════════ */
+.po { display: none; }
+@media print {
+  body * { visibility: hidden; }
+  .po, .po * { visibility: visible; }
+  .po { position: fixed; inset: 0; display: block; font-family: monospace; padding: 20px; background: #fff; color: #000; font-size: 13px; white-space: pre; line-height: 1.9; }
+}
+
+/* ════════════════════════
+   MOBILE
+   ════════════════════════ */
+@media (max-width: 768px) {
+  .sb { display: none !important; }
+  #app { flex-direction: column; }
+  .main { width: 100%; }
+  .topbar { height: auto; padding: 8px 14px; flex-wrap: wrap; gap: 7px; }
+  .tb-brand .tbn { font-size: 14px; letter-spacing: 1px; }
+  .tb-search { max-width: 100%; order: 3; width: 100%; margin: 0; }
+  .ca { padding-bottom: 64px; }
+
+  /* Orders */
+  .ord-wrap { display: block !important; height: calc(100dvh - 120px) !important; direction: rtl !important; }
+  .menu-panel { height: 100%; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); padding: 10px 12px 80px; gap: 10px; }
+  .mi-img { font-size: 38px; }
+
+  /* Cart popup */
+  .cart-panel { display: none !important; position: fixed !important; inset: 0 !important; z-index: 800 !important; width: 100% !important; height: 100dvh !important; border: none !important; overflow-y: auto; }
+  .cart-panel.mob-open { display: flex !important; }
+  #cartCloseBtn { display: flex !important; }
+  #cartFab { display: flex !important; }
+
+  /* Other pages */
+  .tables-page, .kds-page, .dash-page, .shifts-page, .res-page { padding: 12px 14px 76px; }
+  .tables-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .kds-stats { gap: 8px; }
+  .ks { padding: 10px 12px; }
+  .kds-grid { grid-template-columns: 1fr; }
+  .dash-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .off-tabs { padding: 0 12px; }
+  .otab { padding: 10px 12px; font-size: 11px; }
+  .osec { padding: 0 12px 76px; }
+  .set-grid { grid-template-columns: 1fr; }
+  .ov { align-items: flex-end; padding: 0; }
+  .mdl { border-radius: 18px 18px 0 0; width: 100%; margin-top: auto; max-height: 92dvh; }
+}
+
+/* ─── Cart close btn ─── */
+#cartCloseBtn {
+  display: none; width: 100%; padding: 14px 18px;
+  background: var(--bg1); border: none; border-bottom: 1px solid var(--border);
+  color: var(--t2); font-size: 13px; cursor: pointer;
+  align-items: center; gap: 10px; flex-shrink: 0;
+  letter-spacing: .3px; -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Float cart FAB ─── */
+#cartFab {
+  display: none; position: fixed; bottom: 74px; left: 50%;
+  transform: translateX(-50%); z-index: 700;
+  background: transparent; color: var(--gold);
+  border: 1px solid var(--gold-40); border-radius: 50px;
+  padding: 13px 26px; font-family: var(--font-display);
+  font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; align-items: center; gap: 10px;
+  white-space: nowrap; box-shadow: var(--sh-gold);
+  -webkit-tap-highlight-color: transparent; transition: all .25s;
+}
+#cartFab:active { transform: translateX(-50%) scale(.97); }
+#cartFab .fab-badge { background: var(--gold); color: var(--bg0); border-radius: 10px; padding: 2px 8px; font-size: 11px; font-weight: 600; font-family: 'Inter', sans-serif; letter-spacing: 0; }
+
+/* ─── Bottom Nav ─── */
+#mobNav { display: none; }
+.mnb {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: transparent; border: none; color: var(--t3);
+  cursor: pointer; padding: 5px 8px; border-radius: 10px;
+  transition: color .2s; font-size: 20px; min-width: 46px;
+  position: relative; -webkit-tap-highlight-color: transparent;
+}
+.mnb .mnl { font-size: 9px; font-weight: 400; color: inherit; line-height: 1; letter-spacing: .3px; }
+.mnb.act { color: var(--gold); }
+.mnb .md { position: absolute; top: 4px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); border: 1.5px solid var(--bg1); display: none; }
+.mnb .md.on { display: block; }
+@media (max-width: 768px) {
+  #mobNav {
+    display: flex !important; position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--bg1); border-top: 1px solid var(--border);
+    z-index: 600; padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+    justify-content: space-around; align-items: center;
+  }
+}
+
+/* ─── Fix browser autofill yellow background ─── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 100px var(--bg2) inset !important;
+  -webkit-text-fill-color: var(--t1) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--bg2) inset !important;
+}
+
+/* ═══ MENU CARDS — BIGGER & CLEARER ═══ */
+.menu-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important;
+  gap: 14px !important;
+  padding: 16px !important;
+}
+.mi-img {
+  aspect-ratio: 3/2 !important;
+  font-size: 52px !important;
+}
+.mi-nm {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--t1) !important;
+  margin-bottom: 8px !important;
+}
+.mi-pr {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+}
+.mi-add {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 22px !important;
+}
+.mi-bot {
+  padding: 12px 14px !important;
+}
+
+/* ═══ CART ITEMS — MORE VISIBLE ═══ */
+.ci-row {
+  padding: 13px 0 !important;
+  border-bottom: 1px solid rgba(201,168,76,.1) !important;
+}
+.ci-name {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--t1) !important;
+  white-space: normal !important;
+  line-height: 1.3 !important;
+}
+.ci-unit {
+  font-size: 12px !important;
+  color: var(--gold) !important;
+  margin-top: 3px !important;
+}
+.ci-total {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--gold-lt) !important;
+}
+.qb {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 18px !important;
+  border-color: rgba(201,168,76,.2) !important;
+}
+.qb:active {
+  background: var(--gold-10) !important;
+  color: var(--gold) !important;
+}
+.qn {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+/* Cart empty state */
+.c-empty { opacity: .5 !important; }
+.c-empty-i { font-size: 48px !important; }
+.c-empty-t { font-size: 14px !important; letter-spacing: .5px !important; }
+
+/* Cart head title bigger */
+.cart-title { font-size: 20px !important; }
+.cart-ord-num { font-size: 12px !important; color: var(--t3) !important; }
+
+/* Pay button more visible */
+.pay-big {
+  font-size: 17px !important;
+  letter-spacing: 2.5px !important;
+  padding: 18px !important;
+  border-color: var(--gold-40) !important;
+}
+.pay-big .pbc {
+  font-size: 12px !important;
+  color: var(--gold) !important;
+  opacity: .8 !important;
+}
+
+/* Cart totals bigger */
+.tr { font-size: 13px !important; padding: 4px 0 !important; }
+.trg-l { font-size: 18px !important; }
+.trg-v { font-size: 28px !important; }
+
+/* Mobile menu grid */
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  .mi-img { aspect-ratio: 4/3 !important; font-size: 44px !important; }
+  .mi-nm { font-size: 13px !important; }
+}
+
+/* Cart list visible & scrollable */
+.cart-list {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 12px 18px !important;
+  min-height: 80px !important;
+}
+
+/* ═══ PAY BUTTON — always visible at bottom ═══ */
+.cart-panel {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.cart-list {
+  flex: 1 1 0 !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+}
+.cart-tots {
+  flex-shrink: 0 !important;
+}
+.cash-box {
+  flex-shrink: 0 !important;
+}
+.cart-acts {
+  flex-shrink: 0 !important;
+}
+.pay-big {
+  flex-shrink: 0 !important;
+  margin-bottom: 14px !important;
+}
+/* Make cart tots more compact to save space */
+.cart-tots {
+  padding: 10px 18px !important;
+}
+.tr {
+  padding: 2px 0 !important;
+  font-size: 12px !important;
+}
+.tr-grand {
+  margin-top: 6px !important;
+  padding-top: 8px !important;
+}
+.trg-v {
+  font-size: 26px !important;
+}
+.cash-box {
+  padding: 10px 12px !important;
+  margin: 0 14px 8px !important;
+}
+.auto-print-bar {
+  display: none !important;
+}
+
+/* ─── Topbar table selector ─── */
+#tblSel, #paxIn {
+  cursor: pointer;
+  transition: border-color .2s;
+  flex-shrink: 0;
+}
+#tblSel:focus, #paxIn:focus {
+  border-color: var(--gold-40) !important;
+  outline: none;
+}
+/* Make cart list taller now that table row is removed */
+.cart-list {
+  min-height: 120px !important;
+}
+/* Compact cart head further */
+.cart-head {
+  padding: 14px 18px 10px !important;
+}
+.cart-title-row {
+  margin-bottom: 10px !important;
+}
+.ct-btns {
+  margin-bottom: 8px !important;
+}
+
+/* ─── Cart close button — always on top, very visible ─── */
+#cartCloseBtn {
+  display: none;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  width: 100% !important;
+  padding: 16px 20px !important;
+  background: var(--bg0) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--gold-20) !important;
+  color: var(--gold) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  text-align: right !important;
+  letter-spacing: .3px !important;
+  flex-shrink: 0 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+@media (max-width: 768px) {
+  #cartCloseBtn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* Cart panel on mobile = fullscreen with scroll */
+  .cart-panel.mob-open {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Make sure bottom nav shows over cart */
+  #mobNav {
+    z-index: 900 !important;
+  }
+
+  /* Cart panel sits below bottom nav */
+  .cart-panel.mob-open {
+    padding-bottom: 70px !important;
+  }
+
+  /* Pay button fixed at very bottom on mobile */
+  .cart-panel.mob-open .pay-big {
+    position: sticky !important;
+    bottom: 70px !important;
+    z-index: 5 !important;
+    width: calc(100% - 28px) !important;
+    margin: 0 14px 10px !important;
+    box-shadow: 0 -8px 24px rgba(0,0,0,.4), var(--sh-gold) !important;
+  }
+}
+
+/* ═══ PRINT — FIXED ═══ */
+.po { display: none !important; }
+@media print {
+  html, body { overflow: visible !important; height: auto !important; }
+  body > *:not(.po) { display: none !important; visibility: hidden !important; }
+  .po { 
+    display: block !important; 
+    visibility: visible !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 13px !important;
+    line-height: 1.9 !important;
+    padding: 20px !important;
+    white-space: pre !important;
+    z-index: 99999 !important;
+  }
+}
+
+/* ═══ MENU ITEMS — BIG & CLEAR IMAGES ═══ */
+.menu-grid {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  gap: 16px !important;
+  padding: 18px !important;
+}
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    padding: 12px !important;
+  }
+}
+/* Menu card */
+.mi {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: var(--bg2) !important;
+  border: 1px solid var(--border) !important;
+  transition: transform .2s, box-shadow .2s, border-color .2s !important;
+}
+.mi:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--gold-40) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.4) !important;
+}
+/* Image area — taller */
+.mi-img {
+  width: 100% !important;
+  aspect-ratio: 4/3 !important;
+  background: var(--bg3) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 56px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+.mi-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+/* Item info */
+.mi-bot {
+  padding: 12px 14px !important;
+  background: var(--bg2) !important;
+}
+.mi-nm {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--t1) !important;
+  margin-bottom: 8px !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+.mi-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+.mi-pr {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--gold) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.mi-add {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--gold-40) !important;
+  background: var(--gold-10) !important;
+  color: var(--gold) !important;
+  font-size: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all .15s !important;
+  flex-shrink: 0 !important;
+}
+.mi-add:active {
+  background: var(--gold) !important;
+  color: var(--bg0) !important;
+  transform: scale(.9) !important;
+}
+.mi-badge {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  padding: 3px 9px !important;
+  background: rgba(201,168,76,.9) !important;
+  border-radius: 10px !important;
+  font-size: 10px !important;
+  color: var(--bg0) !important;
+  font-weight: 600 !important;
+  letter-spacing: .3px !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* ═══ CART ITEMS — VISIBLE & CLEAR ═══ */
+.cart-list {
+  flex: 1 1 0 !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  padding: 10px 16px !important;
+}
+.ci-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px 0 !important;
+  border-bottom: 1px solid rgba(201,168,76,.08) !important;
+}
+.ci-em {
+  font-size: 28px !important;
+  flex-shrink: 0 !important;
+  width: 36px !important;
+  text-align: center !important;
+}
+.ci-name {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--t1) !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+}
+.ci-unit {
+  font-size: 12px !important;
+  color: var(--gold) !important;
+  margin-top: 2px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.ci-note {
+  font-size: 11px !important;
+  color: var(--gold-dk) !important;
+  margin-top: 2px !important;
+}
+.ci-qty {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--bg3) !important;
+  border-radius: 9px !important;
+  padding: 6px 8px !important;
+  flex-shrink: 0 !important;
+}
+.qb {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg4) !important;
+  color: var(--t1) !important;
+  font-size: 17px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all .12s !important;
+}
+.qb:active { background: var(--gold-10) !important; border-color: var(--gold-40) !important; color: var(--gold) !important; }
+.qn { font-size: 15px !important; font-weight: 700 !important; min-width: 22px !important; text-align: center !important; color: var(--t1) !important; }
+.ci-total {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--gold-lt) !important;
+  min-width: 64px !important;
+  text-align: left !important;
+  direction: ltr !important;
+  font-family: 'Inter', sans-serif !important;
+  flex-shrink: 0 !important;
+}
+
+/* ═══ PAY BUTTON — ALWAYS VISIBLE ═══ */
+.cart-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+.pay-big {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: calc(100% - 28px) !important;
+  margin: 0 14px 16px !important;
+  padding: 17px 20px !important;
+  background: transparent !important;
+  border: 1px solid var(--gold-40) !important;
+  border-radius: 12px !important;
+  color: var(--gold) !important;
+  font-family: var(--font-display), 'Tajawal', serif !important;
+  font-size: 17px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: all .25s !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.pay-big:hover {
+  background: var(--gold-10) !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 6px 24px rgba(201,168,76,.3) !important;
+}
+.pay-big:active { transform: scale(.99) !important; }
+.pay-big .pbc {
+  font-size: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  color: var(--t3) !important;
+  letter-spacing: 0 !important;
+  font-weight: 400 !important;
+}
+
+/* Cart totals compact */
+.cart-tots { padding: 10px 18px !important; flex-shrink: 0 !important; }
+.cash-box { flex-shrink: 0 !important; margin: 0 14px 8px !important; }
+.cart-acts { flex-shrink: 0 !important; }
+
+/* ═══════════════════════════════════
+   FINAL FIXES — Images & Print
+   ═══════════════════════════════════ */
+
+/* Menu item images — BIGGER */
+.mi-img {
+  width: 100% !important;
+  height: 160px !important;
+  aspect-ratio: unset !important;
+  background: var(--bg3) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 64px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+.mi-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+@media (max-width: 768px) {
+  .mi-img {
+    height: 130px !important;
+    font-size: 52px !important;
+  }
+}
+
+/* Menu card bigger */
+.mi { cursor: pointer !important; }
+.mi-nm {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--t1) !important;
+  line-height: 1.4 !important;
+  margin-bottom: 8px !important;
+}
+.mi-pr { font-size: 15px !important; color: var(--gold) !important; }
+.mi-add {
+  width: 34px !important; height: 34px !important;
+  font-size: 22px !important; border-radius: 9px !important;
+  background: var(--gold-10) !important;
+  border: 1px solid var(--gold-40) !important;
+  color: var(--gold) !important;
+}
+
+/* Print — working version */
+.po {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  background: white !important;
+}
+@media print {
+  * { visibility: hidden !important; }
+  .po, .po * {
+    visibility: visible !important;
+    display: block !important;
+  }
+  .po {
+    position: fixed !important;
+    inset: 0 !important;
+    background: white !important;
+    z-index: 999999 !important;
+  }
+  .po pre {
+    font-family: 'Courier New', monospace !important;
+    font-size: 12pt !important;
+    line-height: 1.8 !important;
+    color: black !important;
+    white-space: pre-wrap !important;
+    padding: 15mm !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginWrap">
+  <div class="lbox">
+    <div class="lbrand">
+      <span class="lion">🍽️</span>
+      <h1>Castle View <em>Restaurant & Café</em></h1>
+      <p>عجلون — نظام نقطة البيع</p>
+    </div>
+    <div class="lf">
+      <label>اسم المستخدم</label>
+      <input id="lU" autocomplete="username" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="admin">
+    </div>
+    <div class="lf">
+      <label>كلمة المرور</label>
+      <input id="lP" type="password" autocomplete="current-password" placeholder="••••">
+    </div>
+    <button class="lbtn" onclick="doLogin()">دخول</button>
+    <div class="lerr" id="lErr">❌ بيانات خاطئة</div>
+    <div class="lhint" style="color:var(--t4);font-size:11px">
+      للمساعدة تواصل مع الإدارة
+    </div>
+  </div>
+</div>
+
+<!-- ══ OFFICE GATE — Numpad ══ -->
+<div id="offGate">
+  <div class="off-gate">
+    <div class="off-gate-icon">🔐</div>
+    <h2>مكتب الإدارة</h2>
+    <p>هذا القسم لصاحب المطعم فقط<br><span style="font-size:10px;color:var(--t4)">رمز المكتب مستقل عن باسوورد النظام</span></p>
+    <!-- PIN dots display -->
+    <div class="pin-display">
+      <div class="pin-dot" id="pd0"></div>
+      <div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div>
+      <div class="pin-dot" id="pd3"></div>
+    </div>
+    <div class="off-gate-err" id="offPinErr">رمز غير صحيح</div>
+    <!-- Numpad -->
+    <div class="numpad">
+      <button class="np-btn" onclick="pinPress('1')">1</button>
+      <button class="np-btn" onclick="pinPress('2')">2</button>
+      <button class="np-btn" onclick="pinPress('3')">3</button>
+      <button class="np-btn" onclick="pinPress('4')">4</button>
+      <button class="np-btn" onclick="pinPress('5')">5</button>
+      <button class="np-btn" onclick="pinPress('6')">6</button>
+      <button class="np-btn" onclick="pinPress('7')">7</button>
+      <button class="np-btn" onclick="pinPress('8')">8</button>
+      <button class="np-btn" onclick="pinPress('9')">9</button>
+      <button class="np-btn np-del" onclick="pinDel()">⌫</button>
+      <button class="np-btn" onclick="pinPress('0')">0</button>
+      <button class="np-btn np-enter" onclick="checkOffPin()">دخول</button>
+    </div>
+    <button class="off-gate-cancel" onclick="closeOffGate()">إلغاء</button>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app">
+
+  <!-- SIDEBAR — desktop only -->
+  <aside class="sb">
+    <div class="sb-logo">🍽️</div>
+    <button class="sbn act" id="sbn-orders" onclick="goPage('orders',this)">🧾<span class="sl">الطلب</span><span class="dot" id="bOrd"></span></button>
+    <button class="sbn" id="sbn-tables" onclick="goPage('tables',this)">🪑<span class="sl">الطاولات</span></button>
+    <button class="sbn" id="sbn-kds" onclick="goPage('kds',this)">📺<span class="sl">المطبخ</span><span class="dot" id="bKds"></span></button>
+    <button class="sbn" id="sbn-reservations" onclick="goPage('reservations',this)">📅<span class="sl">حجوزات</span></button>
+    <button class="sbn" id="sbn-dash" onclick="goPage('dash',this)">📊<span class="sl">التقارير</span></button>
+    <button class="sbn" id="sbn-customers" onclick="goPage('customers',this)">👥<span class="sl">العملاء</span></button>
+    <button class="sbn" id="sbn-office" onclick="tryOffice(this)">🏢<span class="sl">المكتب</span></button>
+    <button class="sbn" id="sbn-settings" onclick="goPage('settings',this)">⚙️<span class="sl">الإعدادات</span></button>
+    <div class="sb-bot">
+      <button class="sbn" id="sbn-shifts" onclick="goPage('shifts',this)">⏰<span class="sl">مناوبة</span></button>
+      <div class="sb-av" id="sbAv" onclick="doLogout()" title="خروج">م</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="tb-brand">
+        <div class="tbn">Castle View <em>Restaurant & Café</em></div>
+        <div class="tbs">مطعم وكافيه — قرية المساء، عجلون</div>
+      </div>
+      <div class="tb-search">
+        <input type="text" id="tbSearch" placeholder="ابحث عن صنف..." oninput="filterMenu(this.value)">
+        <span class="si">🔍</span>
+      </div>
+      <div class="tb-r">
+        <!-- Table selector in topbar -->
+        <select class="cart-tbl-sel" id="tblSel" onchange="pickTbl(this.value)" style="padding:7px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--gold);font-size:12px;direction:rtl;max-width:140px">
+          <option value="">🪑 طاولة</option>
+        </select>
+        <select class="cart-tbl-sel" id="paxIn" style="padding:7px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--t2);font-size:12px;direction:rtl;width:72px">
+          <option value="">👥</option>
+          <option value="1">1 شخص</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="8">8</option>
+          <option value="10">10</option>
+          <option value="12">12</option>
+        </select>
+        <div class="tb-clk">
+          <div class="tc-time" id="tbTime">--:--</div>
+          <div class="tc-date" id="tbDate">--</div>
+        </div>
+        <select class="tb-langsel" id="langSel" onchange="setLang(this.value)">
+          <option value="ar">🇸🇦 عربي</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="ru">🇷🇺 Русский</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+    <div class="ca">
+
+      <!-- ORDERS -->
+      <div class="page act" id="pg-orders">
+        <div class="ord-wrap">
+          <!-- CART (left on desktop, popup on mobile) -->
+          <div class="cart-panel" id="cartPanel">
+            <!-- Mobile close button - always visible -->
+            <button id="cartCloseBtn" onclick="closeCart()">
+              ← رجوع للمنيو
+            </button>
+            <div class="cart-head">
+              <div class="cart-title-row">
+                <div class="cart-title">
+                  <div class="cart-rose">
+                    <span class="rose-icon">🌹</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                  </div>
+                  <span style="font-family:var(--font-display);font-size:18px;letter-spacing:1px">الطلب</span>
+                </div>
+                <div class="cart-ord-num">رقم <span id="orderNum">#1042</span></div>
+              </div>
+              <div class="ct-btns">
+                <button class="ctb act" onclick="setOT('صالة',this)">🪑 صالة</button>
+                <button class="ctb" onclick="setOT('سفري',this)">🛍️ سفري</button>
+                <button class="ctb" onclick="setOT('توصيل',this)">🛵 توصيل</button>
+              </div>
+
+              <div class="cart-meta"><span class="cm-dot"></span>الكاشير: <span id="cartCashier">—</span></div>
+            </div>
+            <div class="cart-list" id="cartList">
+              <div class="c-empty"><div class="c-empty-i">🍽️</div><div class="c-empty-t">اختر أصنافاً من القائمة</div></div>
+            </div>
+            <div class="cart-tots">
+              <div class="tr"><span>المجموع الفرعي</span><span class="ta" id="tSub">0.000 د.أ</span></div>
+              <div class="tr"><span>خدمة 10%</span><span class="ta" id="tSvc">0.000 د.أ</span></div>
+              <div class="tr"><span>ضريبة 16%</span><span class="ta" id="tTax">0.000 د.أ</span></div>
+              <div class="tr" id="dRow" style="display:none"><span id="dLbl">خصم</span><span class="ta" id="tDisc" style="color:var(--green)">0.000-</span></div>
+              <div class="tr-grand">
+                <span class="trg-l">الإجمالي</span>
+                <span class="trg-v" id="tGrand">0.000 <small style="font-size:16px">د.أ</small></span>
+              </div>
+            </div>
+            <div class="cash-box">
+              <div class="cb-lbl">💰 حاسبة الكاش</div>
+              <div class="cb-row">
+                <input class="cb-inp" type="number" id="cashIn" placeholder="المبلغ المستلم" oninput="calcChg()">
+                <div class="cb-chg" id="cashChg">الباقي</div>
+              </div>
+              <div class="cb-quick">
+                <button class="cbq" onclick="qc(5)">5</button>
+                <button class="cbq" onclick="qc(10)">10</button>
+                <button class="cbq" onclick="qc(20)">20</button>
+                <button class="cbq" onclick="qc(50)">50</button>
+                <button class="cbq" onclick="qcE()">= المبلغ</button>
+              </div>
+            </div>
+<!-- printers auto-distributed based on settings -->
+            <div class="cart-acts">
+              <button class="btn btn-gh btn-sm" onclick="clearCart()" style="flex:.6">🗑️</button>
+              <button class="btn btn-out btn-sm" onclick="openOv('ovDisc')">% خصم</button>
+              <button class="btn btn-out btn-sm" onclick="openOv('ovSplit')">✂️ تقسيم</button>
+            </div>
+            <button class="pay-big" onclick="openPay()">
+              <span>إتمام الدفع</span>
+              <span class="pbc" id="payCount">0 صنف</span>
+            </button>
+          </div>
+
+          <!-- MENU (right on desktop, full on mobile) -->
+          <div class="menu-panel">
+            <div class="menu-cats" id="menuCats"></div>
+            <div class="menu-grid" id="menuGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLES -->
+      <div class="page" id="pg-tables">
+        <div class="tables-page">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+            <div><div style="font-size:20px;font-weight:900">🪑 خريطة الطاولات</div><div style="font-size:13px;color:var(--t3);margin-top:3px">Castle View — 200 طاولة</div></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:12px;color:var(--t3)"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:5px"></span>فارغة (<span id="legF">0</span>)</span>
+              <span style="font-size:12px;color:var(--t3)"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:5px"></span>مشغولة (<span id="legB">0</span>)</span>
+              <span style="font-size:12px;color:var(--t3)"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:5px"></span>محجوزة (<span id="legR">0</span>)</span>
+              <button class="btn btn-gold btn-sm" onclick="openReserve()">+ حجز</button>
+            </div>
+          </div>
+          <div class="tables-grid" id="tablesGrid"></div>
+        </div>
+      </div>
+
+      <!-- KDS -->
+      <div class="page" id="pg-kds">
+        <div class="kds-page">
+          <div style="font-size:20px;font-weight:900;margin-bottom:16px">📺 شاشة المطبخ</div>
+          <div class="kds-stats">
+            <div class="ks kno"><span class="ks-ico">🔔</span><span class="ks-lbl">جديد</span><span class="ks-num" id="kN">0</span></div>
+            <div class="ks kpr"><span class="ks-ico">🍳</span><span class="ks-lbl">يُحضَّر</span><span class="ks-num" id="kP">0</span></div>
+            <div class="ks krd"><span class="ks-ico">✅</span><span class="ks-lbl">جاهز</span><span class="ks-num" id="kR">0</span></div>
+          </div>
+          <div class="kds-grid" id="kdsGrid"></div>
+        </div>
+      </div>
+
+      <!-- RESERVATIONS -->
+      <div class="page" id="pg-reservations">
+        <div class="res-page">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+            <div><div style="font-size:20px;font-weight:900">📅 الحجوزات</div><div style="font-size:13px;color:var(--t3);margin-top:3px">إدارة حجوزات الطاولات</div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-gold btn-sm" onclick="filterRes('today',this)">اليوم</button>
+              <button class="btn btn-gh btn-sm" onclick="filterRes('all',this)">الكل</button>
+              <button class="btn btn-gold btn-sm" onclick="openOv('ovAddRes')">+ حجز جديد</button>
+            </div>
+          </div>
+          <div id="resList"></div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="page" id="pg-dash">
+        <div class="dash-page">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+            <div><div style="font-size:20px;font-weight:900">📊 التقارير</div><div style="font-size:13px;color:var(--t3);margin-top:3px">Castle View — عجلون</div></div>
+            <div style="display:flex;gap:8px"><select class="tb-langsel" style="min-width:110px"><option>اليوم</option><option>هذا الأسبوع</option><option>هذا الشهر</option></select><button class="btn btn-gold btn-sm" onclick="toast('🖨️ جاري الطباعة...')">🖨️ طباعة</button></div>
+          </div>
+          <div class="dash-stats">
+            <div class="ds dg"><div class="ds-top"><div class="ds-ico g">🧾</div><div class="ds-chg up">↑ 8%</div></div><div class="ds-val">147</div><div class="ds-lbl">إجمالي الطلبات</div><div class="spark"><svg viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,30 20,26 40,28 60,16 80,20 100,9 120,12" fill="none" stroke="#f5c842" stroke-width="2"/></svg></div></div>
+            <div class="ds dr"><div class="ds-top"><div class="ds-ico r">💰</div><div class="ds-chg up">↑ 12%</div></div><div class="ds-val">2,840</div><div class="ds-lbl">المبيعات (د.أ)</div><div class="spark"><svg viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34 20,28 40,22 60,18 80,13 100,10 120,7" fill="none" stroke="#e8384f" stroke-width="2"/></svg></div></div>
+            <div class="ds dge"><div class="ds-top"><div class="ds-ico ge">🪑</div><div class="ds-chg up">↑ 5%</div></div><div class="ds-val">89</div><div class="ds-lbl">طاولات مخدومة</div><div class="spark"><svg viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,36 20,30 40,26 60,28 80,20 100,16 120,18" fill="none" stroke="#2ecc71" stroke-width="2"/></svg></div></div>
+            <div class="ds db"><div class="ds-top"><div class="ds-ico b">⭐</div><div class="ds-chg dn">↓ 2%</div></div><div class="ds-val">19.3</div><div class="ds-lbl">متوسط الطلب</div><div class="spark"><svg viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,18 20,20 40,16 60,22 80,18 100,20 120,18" fill="none" stroke="#3498db" stroke-width="2"/></svg></div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="dl">
+              <div class="card">
+                <div class="ch"><div class="ct">📈 الإيرادات الشهرية</div></div>
+                <div class="cb"><svg viewBox="0 0 560 140" style="width:100%;height:140px"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5c842" stop-opacity=".2"/><stop offset="100%" stop-color="#f5c842" stop-opacity="0"/></linearGradient></defs><path d="M0,120 C45,120 75,85 98,75 C128,60 158,65 195,50 C232,35 262,46 292,35 C322,25 354,40 390,30 C426,20 458,26 505,16 C530,12 556,15 560,16 L560,140 L0,140 Z" fill="url(#rg)"/><path d="M0,120 C45,120 75,85 98,75 C128,60 158,65 195,50 C232,35 262,46 292,35 C322,25 354,40 390,30 C426,20 458,26 505,16 C530,12 556,15 560,16" fill="none" stroke="#f5c842" stroke-width="2.5"/><text x="2" y="136" fill="#7880a0" font-size="10">يناير</text><text x="80" y="136" fill="#7880a0" font-size="10">فبراير</text><text x="162" y="136" fill="#7880a0" font-size="10">مارس</text><text x="244" y="136" fill="#7880a0" font-size="10">أبريل</text><text x="326" y="136" fill="#7880a0" font-size="10">مايو</text><text x="408" y="136" fill="#7880a0" font-size="10">يونيو</text></svg></div>
+              </div>
+              <div class="card"><div class="ch"><div class="ct">🧾 آخر الطلبات</div></div><div style="overflow-x:auto"><table class="dtbl"><thead><tr><th>الصنف</th><th>الطاولة</th><th>السعر</th><th>الحالة</th></tr></thead><tbody id="rOB"></tbody></table></div></div>
+            </div>
+            <div class="dr">
+              <div class="card"><div class="ch"><div class="ct">🏆 أكثر مبيعاً</div></div><div class="cb" id="trendEl"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS -->
+      <div class="page" id="pg-customers">
+        <div style="padding:18px 18px 80px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+            <div style="font-size:20px;font-weight:900">👥 العملاء</div>
+            <div style="display:flex;gap:8px"><input type="text" placeholder="🔍 بحث..." oninput="filtCust(this.value)" style="padding:9px 13px;background:var(--bg3);border:1.5px solid var(--bg4);border-radius:9px;color:var(--t1);font-size:13px;direction:rtl;width:200px"><button class="btn btn-gold btn-sm" onclick="openOv('ovAddCust')">+ إضافة</button></div>
+          </div>
+          <div id="custEl"></div>
+        </div>
+      </div>
+
+      <!-- SHIFTS -->
+      <div class="page" id="pg-shifts">
+        <div class="shifts-page">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+            <div><div style="font-size:20px;font-weight:900">⏰ المناوبات</div><div style="font-size:13px;color:var(--t3);margin-top:3px">ساعات العمل والدخول/الخروج</div></div>
+            <button class="btn btn-gold btn-sm" onclick="toast('📋 تقرير المناوبات')">📋 تقرير</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px" id="shiftStats"></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px" id="shiftCards"></div>
+        </div>
+      </div>
+
+      <!-- OFFICE -->
+      <div class="page" id="pg-office">
+        <div style="padding:18px 18px 0"><div style="font-size:20px;font-weight:900;margin-bottom:16px">🏢 المكتب</div></div>
+        <div class="off-tabs">
+          <button class="otab act" onclick="oTab('rpts',this)">📊 التقارير</button>
+          <button class="otab" onclick="oTab('invs',this)">🧾 الفواتير</button>
+          <button class="otab" onclick="oTab('mnu',this)">🍽️ الأصناف</button>
+          <button class="otab" onclick="oTab('tbls',this)">🪑 الطاولات</button>
+          <button class="otab" onclick="oTab('emps',this)">👨‍💼 الموظفين</button>
+          <button class="otab" onclick="openEOD()">🌙 نهاية اليوم</button>
+          <button class="otab" onclick="openOv('ovRefund')">↩️ إرجاع</button>
+          <button class="otab" onclick="openOv('ovLog');renderLog()">📋 النشاط</button>
+        </div>
+        <div class="osec act" id="os-rpts">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
+            <div class="ds dg"><div class="ds-top"><div class="ds-ico g">💰</div><div class="ds-chg up">↑12%</div></div><div class="ds-val">2,840</div><div class="ds-lbl">مبيعات اليوم</div></div>
+            <div class="ds dr"><div class="ds-top"><div class="ds-ico r">🧾</div><div class="ds-chg up">↑8%</div></div><div class="ds-val">147</div><div class="ds-lbl">طلبات اليوم</div></div>
+            <div class="ds dge"><div class="ds-top"><div class="ds-ico ge">📦</div><div class="ds-chg dn">↓3%</div></div><div class="ds-val">84%</div><div class="ds-lbl">إشغال الطاولات</div></div>
+            <div class="ds db"><div class="ds-top"><div class="ds-ico b">⭐</div><div class="ds-chg up">↑5%</div></div><div class="ds-val">4.7</div><div class="ds-lbl">تقييم اليوم</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="card"><div class="ch"><div class="ct">🏆 أكثر مبيعاً</div></div><div class="cb" id="rTopEl"></div></div>
+            <div class="card"><div class="ch"><div class="ct">📅 مبيعات الأسبوع</div></div><div class="cb"><svg viewBox="0 0 260 100" style="width:100%;height:100px"><rect x="5" y="55" width="28" height="45" rx="5" fill="#f5c842" opacity=".5"/><rect x="42" y="35" width="28" height="65" rx="5" fill="#f5c842" opacity=".65"/><rect x="79" y="45" width="28" height="55" rx="5" fill="#f5c842" opacity=".75"/><rect x="116" y="15" width="28" height="85" rx="5" fill="#f5c842"/><rect x="153" y="30" width="28" height="70" rx="5" fill="#f5c842" opacity=".7"/><rect x="190" y="50" width="28" height="50" rx="5" fill="#f5c842" opacity=".55"/><rect x="227" y="40" width="28" height="60" rx="5" fill="#f5c842" opacity=".45"/><text x="10" y="98" fill="#7880a0" font-size="9">أحد</text><text x="47" y="98" fill="#7880a0" font-size="9">اثن</text><text x="84" y="98" fill="#7880a0" font-size="9">ثلا</text><text x="121" y="98" fill="#f5c842" font-size="9">أرب</text><text x="158" y="98" fill="#7880a0" font-size="9">خمي</text><text x="195" y="98" fill="#7880a0" font-size="9">جمع</text><text x="232" y="98" fill="#7880a0" font-size="9">سبت</text></svg></div></div>
+          </div>
+        </div>
+        <div class="osec" id="os-invs">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <div style="font-size:15px;font-weight:700">سجل الفواتير</div>
+            <button class="btn btn-gh btn-sm" onclick="toast('🖨️ طباعة...')">🖨️ طباعة الكل</button>
+          </div>
+          <div style="overflow-x:auto;background:var(--bg2);border:1.5px solid var(--bg4);border-radius:var(--rl)"><table class="dtbl"><thead><tr><th>رقم</th><th>الطاولة</th><th>الكاشير</th><th>المبلغ</th><th>الدفع</th><th>الوقت</th><th>إجراءات</th></tr></thead><tbody id="invB"></tbody></table></div>
+        </div>
+        <div class="osec" id="os-mnu">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <div class="menu-cats" id="mCbar" style="border:none;padding:0;flex-wrap:wrap;gap:6px"></div>
+            <button class="btn btn-gold btn-sm" onclick="openAddItem()">+ إضافة صنف</button>
+          </div>
+          <div class="mgmt-grid" id="mGrid"></div>
+        </div>
+        <div class="osec" id="os-tbls">
+          <div style="display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
+            <span style="font-size:13px;color:var(--t3)">فارغة: <strong style="color:var(--green)" id="tmF">0</strong></span>
+            <span style="font-size:13px;color:var(--t3)">مشغولة: <strong style="color:var(--red)" id="tmB">0</strong></span>
+            <span style="font-size:13px;color:var(--t3)">محجوزة: <strong style="color:var(--gold)" id="tmR">0</strong></span>
+            <button class="btn btn-gold btn-sm" onclick="openReserve()" style="margin-right:auto">+ حجز</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px" id="tmG"></div>
+        </div>
+        <div class="osec" id="os-emps">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <input type="text" placeholder="🔍 بحث..." oninput="filtEmp(this.value)" style="padding:9px 13px;background:var(--bg3);border:1.5px solid var(--bg4);border-radius:9px;color:var(--t1);font-size:13px;direction:rtl;width:220px">
+            <button class="btn btn-gold btn-sm" onclick="openOv('ovAddEmp')">+ إضافة موظف</button>
+          </div>
+          <div style="background:var(--bg2);border:1.5px solid var(--bg4);border-radius:var(--rl);overflow:hidden"><table class="dtbl"><thead><tr><th>الموظف</th><th>الدور</th><th>الهاتف</th><th>تاريخ البدء</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="empB"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="page" id="pg-settings">
+        <div style="padding:18px 18px 80px">
+          <div style="font-size:20px;font-weight:900;margin-bottom:18px">⚙️ الإعدادات</div>
+          <div class="set-grid">
+            <div class="card"><div class="ch"><div class="ct">🏢 معلومات المطعم</div></div><div class="cb">
+              <div class="sff"><label>اسم المطعم</label><input value="Castle View Restaurant & Café"></div>
+              <div class="sff"><label>العنوان</label><input value="عجلون — قرية المساء، الأردن"></div>
+              <div class="sff"><label>الهاتف</label><input value="0799xxxxxx" dir="ltr"></div>
+              <div class="sff"><label>الرقم الضريبي</label><input value="123-456-789" dir="ltr"></div>
+              <button class="btn btn-gold btn-sm" onclick="toast('✅ تم الحفظ')">حفظ</button>
+            </div></div>
+            <div class="card"><div class="ch"><div class="ct">💰 الضرائب والرسوم</div></div><div class="cb">
+              <div class="sff"><label>ضريبة المبيعات (%)</label><input type="number" value="16" dir="ltr"></div>
+              <div class="sff"><label>رسوم الخدمة (%)</label><input type="number" value="10" dir="ltr"></div>
+              <div class="sff"><label>العملة</label><select><option>دينار أردني (د.أ)</option><option>دولار ($)</option></select></div>
+              <button class="btn btn-gold btn-sm" onclick="toast('✅ تم الحفظ')">حفظ</button>
+            </div></div>
+            <div class="card"><div class="ch"><div class="ct">🖨️ الطابعات</div><button class="btn btn-gold btn-xs" onclick="openOv('ovAddPrinter')">+ إضافة</button></div><div class="cb"><div id="printersList"></div></div></div>
+            <div class="card"><div class="ch"><div class="ct">🔐 كلمات المرور والأمان</div></div><div class="cb">
+              <!-- Office PIN — separate from login -->
+              <div style="background:var(--gold-5);border:1px solid var(--gold-10);border-radius:var(--rs);padding:12px 14px;margin-bottom:16px">
+                <div style="font-size:11px;color:var(--gold);font-weight:500;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">🔒 كلمة مرور المكتب</div>
+                <div style="font-size:11px;color:var(--t3)">هذه الكلمة مستقلة عن كلمة دخول النظام — يستخدمها صاحب المطعم فقط للدخول للمكتب من أي حساب</div>
+              </div>
+              <div class="sff"><label>كلمة مرور المكتب الحالية</label><input type="password" id="oldOffPass" placeholder="••••"></div>
+              <div class="sff"><label>كلمة مرور المكتب الجديدة</label><input type="password" id="newOffPass" placeholder="••••"></div>
+              <button class="btn btn-gold btn-sm" onclick="changeOfficePass()" style="margin-bottom:16px;width:100%;justify-content:center">تغيير كلمة مرور المكتب</button>
+              <hr style="border-color:var(--border);margin-bottom:16px">
+              <div style="font-size:11px;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px">كلمات مرور الموظفين</div>
+              <div class="sff"><label>اختر الموظف</label><select id="chgEmpSel"></select></div>
+              <div class="sff"><label>كلمة المرور الجديدة</label><input type="password" id="newEmpPass" placeholder="كلمة مرور جديدة"></div>
+              <button class="btn btn-gold btn-sm" onclick="changeEmpPass()" style="width:100%;justify-content:center">تغيير كلمة مرور الموظف</button>
+            </div></div>
+            <div class="card"><div class="ch"><div class="ct">🌍 اللغة والمظهر</div></div><div class="cb">
+              <div class="sff"><label>اللغة</label><select onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option></select></div>
+              <div style="display:flex;gap:8px;margin-top:6px">
+                <button class="btn btn-gh btn-sm" onclick="setTheme('dark')">🌙 داكن</button>
+                <button class="btn btn-gh btn-sm" onclick="setTheme('navy')">🔵 أزرق</button>
+                <button class="btn btn-gh btn-sm" onclick="setTheme('warm')">🟠 دافئ</button>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- .ca -->
+  </div><!-- .main -->
+</div><!-- #app -->
+
+<!-- ══ MODALS ══ -->
+
+<!-- MODIFIER -->
+<div class="ov" id="ovMod">
+  <div class="mdl"><div class="mh"><div class="mt" id="modT">تعديلات الصنف</div><button class="mx" onclick="closeOv('ovMod')">✕</button></div>
+  <div class="mb"><div style="font-size:13px;color:var(--t3);margin-bottom:12px">اختر التعديلات:</div><div id="modChips"></div>
+  <div style="margin-top:16px"><label style="font-size:12px;color:var(--t3);display:block;margin-bottom:6px;font-weight:600">ملاحظة:</label><input type="text" id="modNote" placeholder="بدون بصل، حار..." style="width:100%;padding:10px 13px;background:var(--bg3);border:1.5px solid var(--bg4);border-radius:9px;color:var(--t1);font-size:14px;direction:rtl"></div>
+  <div style="display:flex;gap:9px;margin-top:16px"><button class="btn btn-gold" onclick="confirmAdd()" style="flex:2;justify-content:center">✅ أضف للطلب</button><button class="btn btn-gh" onclick="closeOv('ovMod')">إلغاء</button></div>
+  </div></div>
+</div>
+
+<!-- PAY -->
+<div class="ov" id="ovPay">
+  <div class="mdl"><div class="mh"><div class="mt">💳 إتمام الدفع</div><button class="mx" onclick="closeOv('ovPay')">✕</button></div>
+  <div class="mb">
+    <div style="text-align:center;padding:18px;background:var(--gdim);border:1.5px solid rgba(245,200,66,.25);border-radius:14px;margin-bottom:20px">
+      <div style="font-size:13px;color:var(--t3);margin-bottom:4px">الإجمالي</div>
+      <div style="font-size:42px;font-weight:900;color:var(--gold);direction:ltr" id="payAmt">0.000</div>
+      <div style="font-size:13px;color:var(--t3)">دينار أردني</div>
+    </div>
+    <div style="font-size:13px;color:var(--t3);margin-bottom:10px;font-weight:700">طريقة الدفع:</div>
+    <div class="pm-grid">
+      <button class="pm sel" onclick="selPay(this,'cash')">💵 كاش</button>
+      <button class="pm" onclick="selPay(this,'card')">💳 بطاقة</button>
+      <button class="pm" onclick="selPay(this,'wallet')">📱 محفظة</button>
+      <button class="pm" onclick="selPay(this,'credit')">📋 دين / آجل</button>
+    </div>
+    <div style="display:flex;gap:9px">
+      <button class="btn btn-gold" style="flex:2;justify-content:center;padding:13px" onclick="confirmPay()">✅ تأكيد الدفع</button>
+      <button class="btn btn-gh" onclick="openBillPrev()">🧾 فاتورة</button>
+      <button class="btn btn-gh" onclick="closeOv('ovPay')">إلغاء</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- DISCOUNT -->
+<div class="ov" id="ovDisc">
+  <div class="mdl" style="max-width:380px"><div class="mh"><div class="mt">% خصم</div><button class="mx" onclick="closeOv('ovDisc')">✕</button></div>
+  <div class="mb">
+    <div style="display:flex;gap:9px;margin-bottom:16px">
+      <button class="btn btn-gh" id="dPB" onclick="dTyp('pct')" style="flex:1;justify-content:center">نسبة (%)</button>
+      <button class="btn btn-gh" id="dAB" onclick="dTyp('amt')" style="flex:1;justify-content:center">مبلغ ثابت</button>
+    </div>
+    <input type="number" id="discV" placeholder="0" style="width:100%;padding:14px;background:var(--bg3);border:1.5px solid var(--bg4);border-radius:9px;color:var(--t1);font-size:24px;font-weight:800;direction:ltr;text-align:center">
+    <div style="display:flex;gap:9px;margin-top:16px">
+      <button class="btn btn-gold" onclick="applyDisc()" style="flex:1;justify-content:center">تطبيق</button>
+      <button class="btn btn-gh" onclick="remDisc()">إزالة</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- SPLIT -->
+<div class="ov" id="ovSplit">
+  <div class="mdl" style="max-width:380px"><div class="mh"><div class="mt">✂️ تقسيم الفاتورة</div><button class="mx" onclick="closeOv('ovSplit')">✕</button></div>
+  <div class="mb">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn btn-gh btn-sm" onclick="doSplit(2)" style="flex:1;justify-content:center">2</button>
+      <button class="btn btn-gh btn-sm" onclick="doSplit(3)" style="flex:1;justify-content:center">3</button>
+      <button class="btn btn-gh btn-sm" onclick="doSplit(4)" style="flex:1;justify-content:center">4</button>
+      <button class="btn btn-gh btn-sm" onclick="doSplit(5)" style="flex:1;justify-content:center">5</button>
+      <button class="btn btn-gh btn-sm" onclick="doSplit(6)" style="flex:1;justify-content:center">6</button>
+    </div>
+    <div id="splitR" style="padding:16px;background:var(--gdim);border:1.5px solid rgba(245,200,66,.2);border-radius:12px;text-align:center;font-size:20px;font-weight:900;color:var(--gold)">—</div>
+    <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:14px" onclick="closeOv('ovSplit')">موافق</button>
+  </div></div>
+</div>
+
+<!-- TABLE ORDER -->
+<div class="ov" id="ovTblOrd">
+  <div class="mdl"><div class="mh"><div><div class="mt" id="toTitle">طاولة —</div><div style="font-size:12px;color:var(--t3);margin-top:2px" id="toMeta">—</div></div><button class="mx" onclick="closeOv('ovTblOrd')">✕</button></div>
+  <div class="mb">
+    <div style="max-height:260px;overflow-y:auto" id="toItems"></div>
+    <div style="background:var(--gdim);border:1.5px solid rgba(245,200,66,.2);border-radius:12px;padding:14px;margin-top:14px;text-align:center">
+      <div style="font-size:13px;color:var(--t3);margin-bottom:4px">إجمالي الطاولة</div>
+      <div style="font-size:30px;font-weight:900;color:var(--gold)" id="toTotal">0.000 د.أ</div>
+    </div>
+    <div style="display:flex;gap:9px;margin-top:14px">
+      <button class="btn btn-gold" style="flex:2;justify-content:center" onclick="payTblOrd()">💳 تسديد الفاتورة</button>
+      <button class="btn btn-gh" style="flex:1;justify-content:center" onclick="addToTblOrd()">+ إضافة</button>
+      <button class="btn btn-gh" onclick="closeOv('ovTblOrd')">إغلاق</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ADD ITEM -->
+<div class="ov" id="ovAddItem">
+  <div class="mdl"><div class="mh"><div class="mt" id="aiT">➕ إضافة صنف</div><button class="mx" onclick="closeOv('ovAddItem')">✕</button></div>
+  <div class="mb">
+    <div class="sff"><label>اسم الصنف</label><input id="aiN" placeholder="مثال: مشاوي مشكلة"></div>
+    <div class="sff"><label>السعر (د.أ)</label><input type="number" id="aiP" placeholder="0.000" dir="ltr"></div>
+    <div class="sff"><label>التصنيف</label><select id="aiC"><option>أطباق رئيسية</option><option>حلويات</option><option>فطور</option><option>مشروبات ساخنة</option><option>كوكتيلات</option><option>صودا</option><option>سناكات وسندويشات</option><option>آيس كريم</option><option>سلطات</option><option>بوفيات وخدمات</option><option>مقبلات</option></select></div>
+    <div class="sff"><label>الإيموجي</label><input id="aiE" value="🍽️" style="font-size:20px;text-align:center"></div>
+    <div class="sff"><label>صورة</label><input type="file" id="aiImg" accept="image/*" onchange="prevImg(this)"><img id="aiPrev" src="" style="width:100%;border-radius:9px;margin-top:8px;display:none;max-height:130px;object-fit:cover"></div>
+    <div style="display:flex;gap:9px;margin-top:8px"><button class="btn btn-gold" onclick="saveItem()" style="flex:1;justify-content:center">✅ حفظ</button><button class="btn btn-gh" onclick="closeOv('ovAddItem')">إلغاء</button></div>
+  </div></div>
+</div>
+
+<!-- ADD EMPLOYEE -->
+<div class="ov" id="ovAddEmp">
+  <div class="mdl"><div class="mh"><div class="mt">👤 إضافة موظف</div><button class="mx" onclick="closeOv('ovAddEmp')">✕</button></div>
+  <div class="mb">
+    <div class="sff"><label>الاسم</label><input id="aeN" placeholder="اسم الموظف"></div>
+    <div class="sff"><label>الهاتف</label><input id="aeP" dir="ltr" placeholder="07xxxxxxxx"></div>
+    <div class="sff"><label>الدور</label><select id="aeR"><option value="cashier">كاشير</option><option value="waiter">نادل</option><option value="kitchen">مطبخ</option><option value="manager">مدير</option><option value="admin">مدير النظام</option></select></div>
+    <div class="sff"><label>كلمة المرور</label><input type="password" id="aePas" placeholder="كلمة مرور"></div>
+    <div style="display:flex;gap:9px;margin-top:8px"><button class="btn btn-gold" onclick="saveEmp()" style="flex:1;justify-content:center">✅ إضافة</button><button class="btn btn-gh" onclick="closeOv('ovAddEmp')">إلغاء</button></div>
+  </div></div>
+</div>
+
+<!-- ADD CUSTOMER -->
+<div class="ov" id="ovAddCust">
+  <div class="mdl"><div class="mh"><div class="mt">👤 إضافة عميل</div><button class="mx" onclick="closeOv('ovAddCust')">✕</button></div>
+  <div class="mb">
+    <div class="sff"><label>الاسم</label><input id="acN" placeholder="اسم العميل"></div>
+    <div class="sff"><label>الهاتف</label><input id="acP" dir="ltr" placeholder="07xxxxxxxx"></div>
+    <div class="sff"><label>ملاحظة صحية</label><input id="acNt" placeholder="مثال: حساسية من المكسرات"></div>
+    <div style="display:flex;gap:9px;margin-top:8px"><button class="btn btn-gold" onclick="saveCust()" style="flex:1;justify-content:center">✅ إضافة</button><button class="btn btn-gh" onclick="closeOv('ovAddCust')">إلغاء</button></div>
+  </div></div>
+</div>
+
+<!-- ADD PRINTER -->
+<div class="ov" id="ovAddPrinter">
+  <div class="mdl" style="max-width:420px"><div class="mh"><div class="mt">🖨️ إضافة طابعة</div><button class="mx" onclick="closeOv('ovAddPrinter')">✕</button></div>
+  <div class="mb">
+    <div class="sff"><label>اسم الطابعة</label><input id="prtN" placeholder="طابعة المطبخ الرئيسية"></div>
+    <div class="sff"><label>عنوان IP</label><input id="prtIP" placeholder="192.168.1.100" dir="ltr"></div>
+    <div class="sff"><label>القسم</label><select id="prtDept"><option value="cashier">كاشير</option><option value="kitchen">مطبخ</option><option value="bar">بار</option><option value="hookah">أرجيلة</option><option value="guest">للزبون</option></select></div>
+    <div class="sff"><label>حجم الورق</label><select id="prtSize"><option>80mm</option><option>58mm</option><option>A4</option></select></div>
+    <div style="display:flex;gap:9px;margin-top:8px"><button class="btn btn-gold" onclick="savePrinter()" style="flex:1;justify-content:center">✅ إضافة</button><button class="btn btn-gh" onclick="closeOv('ovAddPrinter')">إلغاء</button></div>
+  </div></div>
+</div>
+
+<!-- ADD RESERVATION -->
+<div class="ov" id="ovAddRes">
+  <div class="mdl"><div class="mh"><div class="mt">📅 حجز جديد</div><button class="mx" onclick="closeOv('ovAddRes')">✕</button></div>
+  <div class="mb">
+    <div class="sff"><label>اسم الزبون</label><input id="resName" placeholder="اسم الزبون"></div>
+    <div class="sff"><label>رقم الهاتف</label><input id="resPhone" dir="ltr" placeholder="07xxxxxxxx"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="sff"><label>التاريخ</label><input type="date" id="resDate" dir="ltr"></div>
+      <div class="sff"><label>الوقت</label><input type="time" id="resTime" dir="ltr"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="sff"><label>عدد الأشخاص</label><input type="number" id="resPax" min="1" placeholder="عدد الأشخاص"></div>
+      <div class="sff"><label>رقم الطاولة</label><input type="number" id="resTbl" min="1" max="200" placeholder="اختياري"></div>
+    </div>
+    <div class="sff"><label>ملاحظات</label><input id="resNote" placeholder="طلبات خاصة..."></div>
+    <div style="display:flex;gap:9px;margin-top:8px"><button class="btn btn-gold" onclick="saveRes()" style="flex:1;justify-content:center">✅ تأكيد الحجز</button><button class="btn btn-gh" onclick="closeOv('ovAddRes')">إلغاء</button></div>
+  </div></div>
+</div>
+
+<!-- INVOICE VIEW/EDIT -->
+<div class="ov" id="ovInv">
+  <div class="mdl" style="max-width:460px">
+    <div class="mh">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:38px;height:38px;background:var(--gdim);border:1.5px solid rgba(245,200,66,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px">🧾</div>
+        <div><div class="mt">فاتورة <span style="color:var(--gold)" id="invViewId">#—</span></div><div style="font-size:11px;color:var(--t3);margin-top:2px">سجل الفواتير</div></div>
+      </div>
+      <button class="mx" onclick="closeOv('ovInv')">✕</button>
+    </div>
+    <div class="mb">
+      <div style="text-align:center;padding:14px;background:var(--gdim);border:1.5px solid rgba(245,200,66,.2);border-radius:12px;margin-bottom:16px">
+        <div style="font-size:13px;color:var(--t3);margin-bottom:3px">إجمالي الفاتورة</div>
+        <div style="font-size:36px;font-weight:900;color:var(--gold);direction:ltr" id="invViewAmt">0.000 د.أ</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:13px">
+        <button class="inv-pbtn" onclick="printCurrInv()" style="flex:1;justify-content:center">🖨️ طباعة</button>
+        <button id="invEditBtn" onclick="togInvEdit()" style="display:none;align-items:center;gap:6px;padding:9px 14px;background:var(--gdim);border:1.5px solid rgba(245,200,66,.28);border-radius:8px;color:var(--gold);font-size:13px;font-weight:700;cursor:pointer">✏️ تعديل الأصناف</button>
+        <button class="wa-btn" onclick="openWaForInv(document.getElementById('invViewId').textContent)">📱 واتساب</button>
+      </div>
+      <div id="invEditBanner" style="display:none;align-items:center;gap:7px;padding:9px 13px;background:rgba(245,200,66,.07);border:1.5px solid rgba(245,200,66,.18);border-radius:8px;margin-bottom:12px;font-size:12px;color:var(--gold);font-weight:600">
+        ⚠️ وضع التعديل — عدّل النص ثم اطبع
+      </div>
+      <div id="invItemsList" style="max-height:200px;overflow-y:auto;margin-bottom:13px"></div>
+      <div class="inv-content" id="invContent" contenteditable="false"></div>
+      <div style="display:flex;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bg4)">
+        <button onclick="closeOv('ovInv')" class="btn btn-gh" style="flex:1;justify-content:center">إغلاق</button>
+        <button onclick="printCurrInv()" class="btn btn-gold" style="flex:2;justify-content:center">🖨️ طباعة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BILL PREVIEW -->
+<div class="ov" id="ovBill">
+  <div class="mdl" style="max-width:400px">
+    <div class="mh"><div class="mt">🧾 معاينة الفاتورة</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-gold btn-xs" onclick="doPrint()">🖨️</button>
+      <button class="btn btn-gh btn-xs" id="billEditBtn" onclick="togBillEdit()">✏️</button>
+      <button class="mx" onclick="closeOv('ovBill')">✕</button>
+    </div></div>
+    <div class="mb"><div id="billC" class="inv-content" contenteditable="false"></div></div>
+  </div>
+</div>
+
+<!-- REFUND -->
+<div class="ov" id="ovRefund">
+  <div class="mdl"><div class="mh"><div class="mt">↩️ إرجاع مبيعات</div><button class="mx" onclick="closeOv('ovRefund')">✕</button></div>
+  <div class="mb">
+    <div style="background:var(--redd);border:1.5px solid rgba(232,56,79,.3);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--red);font-weight:700">⚠️ للمدير فقط — يُسجَّل في سجل النشاط</div>
+    <div class="sff"><label>رقم الفاتورة</label><input id="refInvId" placeholder="INV-XXXX" dir="ltr" oninput="loadRefundInv(this.value)"></div>
+    <div id="refundItems" style="margin-bottom:13px"></div>
+    <div class="sff"><label>سبب الإرجاع</label><select id="refReason"><option>طلب الزبون</option><option>جودة الطعام</option><option>خطأ في الطلب</option><option>تأخر التقديم</option><option>أخرى</option></select></div>
+    <div style="display:flex;gap:9px;margin-top:10px"><button class="btn btn-red" onclick="confirmRefund()" style="flex:1;justify-content:center">↩️ تأكيد الإرجاع</button><button class="btn btn-gh" onclick="closeOv('ovRefund')">إلغاء</button></div>
+  </div></div>
+</div>
+
+<!-- ACTIVITY LOG -->
+<div class="ov" id="ovLog">
+  <div class="mdl" style="max-width:540px"><div class="mh"><div class="mt">📋 سجل النشاط</div><button class="mx" onclick="closeOv('ovLog')">✕</button></div>
+  <div class="mb" style="padding-top:0">
+    <div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-gh btn-xs" onclick="filterLog('all',this)">الكل</button>
+      <button class="btn btn-gh btn-xs" onclick="filterLog('pay',this)">💳 مدفوعات</button>
+      <button class="btn btn-gh btn-xs" onclick="filterLog('disc',this)">% خصومات</button>
+      <button class="btn btn-gh btn-xs" onclick="filterLog('del',this)">🗑️ حذف</button>
+      <button class="btn btn-gh btn-xs" onclick="filterLog('login',this)">🔑 دخول</button>
+    </div>
+    <div id="logList" style="max-height:400px;overflow-y:auto"></div>
+  </div></div>
+</div>
+
+<!-- WHATSAPP -->
+<div class="ov" id="ovWa">
+  <div class="mdl" style="max-width:400px"><div class="mh"><div class="mt">📱 إرسال واتساب</div><button class="mx" onclick="closeOv('ovWa')">✕</button></div>
+  <div class="mb">
+    <div class="sff"><label>رقم الهاتف</label><input id="waPhone" dir="ltr" placeholder="9627xxxxxxxx" style="font-size:16px;font-weight:700;letter-spacing:1px"></div>
+    <div style="background:var(--bg3);border-radius:10px;padding:13px;margin-bottom:15px;font-size:13px;color:var(--t3);max-height:180px;overflow-y:auto;white-space:pre-wrap" id="waMsg"></div>
+    <button style="width:100%;padding:14px;background:rgba(37,211,102,.15);border:1.5px solid rgba(37,211,102,.35);color:#25d366;font-size:16px;font-weight:800;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px" onclick="sendWa()">📱 إرسال عبر واتساب</button>
+  </div></div>
+</div>
+
+<!-- EOD -->
+<div class="ov" id="ovEOD">
+  <div class="mdl" style="max-width:560px"><div class="mh"><div class="mt">🌙 تقرير نهاية اليوم</div>
+    <div style="display:flex;gap:7px"><button class="btn btn-gold btn-xs" onclick="printEOD()">🖨️</button><button class="mx" onclick="closeOv('ovEOD')">✕</button></div>
+  </div><div class="mb" id="eodContent"></div></div>
+</div>
+
+<!-- CUSTOMER SCREEN -->
+<div id="custScreen" style="display:none;position:fixed;inset:0;z-index:900;background:var(--bg0);flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center">
+  <div style="font-size:64px;margin-bottom:14px">🍽️</div>
+  <div style="font-size:28px;font-weight:900;color:var(--gold);margin-bottom:6px">Castle View</div>
+  <div style="font-size:15px;color:var(--t3);margin-bottom:40px">Restaurant & Café — عجلون</div>
+  <div style="font-size:18px;color:var(--t3);margin-bottom:8px">إجمالي طلبكم</div>
+  <div style="font-size:72px;font-weight:900;color:var(--gold);direction:ltr"><span id="csTotal">0.000</span> <span style="font-size:28px">د.أ</span></div>
+  <div style="width:100%;max-width:460px;margin-top:36px" id="csItems"></div>
+  <div style="margin-top:36px;font-size:15px;color:var(--t3)">شكراً لاختياركم Castle View 🌟</div>
+  <div style="position:absolute;top:18px;left:18px;font-size:12px;color:var(--t4)">اضغط ESC للإغلاق</div>
+</div>
+
+<!-- MOBILE FAB CART BUTTON -->
+<button id="cartFab" onclick="openCart()" style="display:none;position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:700;background:var(--gold);color:var(--bg0);border:none;border-radius:50px;padding:14px 26px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 24px rgba(245,200,66,.5);align-items:center;gap:9px;white-space:nowrap">
+  🛒 السلة &nbsp;<span style="background:var(--red);color:#fff;border-radius:12px;padding:2px 9px;font-size:13px;font-weight:800" id="fabCount">0</span>
+</button>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav id="mobNav" style="display:none">
+  <button class="mnb act" id="mn-orders" onclick="goPage('orders',this)">🧾<span class="mnl">الطلب</span><span class="md" id="mbOrd"></span></button>
+  <button class="mnb" id="mn-tables" onclick="goPage('tables',this)">🪑<span class="mnl">الطاولات</span></button>
+  <button class="mnb" id="mn-kds" onclick="goPage('kds',this)">📺<span class="mnl">المطبخ</span><span class="md" id="mbKds"></span></button>
+  <button class="mnb" id="mn-dash" onclick="goPage('dash',this)">📊<span class="mnl">التقارير</span></button>
+  <button class="mnb" id="mn-office" onclick="tryOffice(this)">🏢<span class="mnl">المكتب</span></button>
+  <button class="mnb" id="mn-settings" onclick="goPage('settings',this)">⚙️<span class="mnl">الإعدادات</span></button>
+</nav>
+
+
+<!-- SHIFT PIN MODAL -->
+<div class="ov" id="ovShiftPin">
+  <div class="mdl" style="max-width:340px">
+    <div class="off-gate" style="border:none;border-radius:0;box-shadow:none;padding:28px 24px">
+      <div class="off-gate-icon">⏰</div>
+      <h2 id="shiftPinName">الموظف</h2>
+      <p>أدخل كلمة مرورك للمتابعة</p>
+      <div class="pin-display">
+        <div class="pin-dot" id="spd0"></div>
+        <div class="pin-dot" id="spd1"></div>
+        <div class="pin-dot" id="spd2"></div>
+        <div class="pin-dot" id="spd3"></div>
+      </div>
+      <div class="off-gate-err" id="shiftPinErr">كلمة المرور غلط</div>
+      <div class="numpad">
+        <button class="np-btn" onclick="shiftPinPress('1')">1</button>
+        <button class="np-btn" onclick="shiftPinPress('2')">2</button>
+        <button class="np-btn" onclick="shiftPinPress('3')">3</button>
+        <button class="np-btn" onclick="shiftPinPress('4')">4</button>
+        <button class="np-btn" onclick="shiftPinPress('5')">5</button>
+        <button class="np-btn" onclick="shiftPinPress('6')">6</button>
+        <button class="np-btn" onclick="shiftPinPress('7')">7</button>
+        <button class="np-btn" onclick="shiftPinPress('8')">8</button>
+        <button class="np-btn" onclick="shiftPinPress('9')">9</button>
+        <button class="np-btn np-del" onclick="shiftPinDel()">⌫</button>
+        <button class="np-btn" onclick="shiftPinPress('0')">0</button>
+        <button class="np-btn np-enter" onclick="confirmShiftPin()">دخول</button>
+      </div>
+      <button class="off-gate-cancel" onclick="closeOv('ovShiftPin')">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div class="po" id="printArea"></div>
+<div class="tsts" id="tsts"></div>
+<script>
+
+// ── PRINT HELPER ──
+function _printText(txt){
+  var pa=document.getElementById('printArea');
+  if(!pa){alert('خطأ: عنصر الطباعة غير موجود');return;}
+  // Remove emojis that may not print well
+  var clean=txt.replace(/[🍽️━─🌹🔐⏰✅❌🖨️🧾💳💰📅👥🏢⚙️📺🪑📊]/g,'');
+  pa.className='po';
+  pa.innerHTML='<pre style="font-family:Courier New,monospace;font-size:12px;line-height:1.8;color:#000;background:#fff;padding:15px;margin:0;white-space:pre-wrap;word-wrap:break-word">'+clean+'</pre>';
+  window.print();
+  setTimeout(function(){pa.innerHTML='';},1000);
+}
+
+// ═══════════════════════════════════════
+//  CASTLE VIEW POS  v6
+// ═══════════════════════════════════════
+
+// ── THEME ──
+function setTheme(t){
+  var T={dark:{bg0:'#0d0f1a',bg1:'#12141f',bg2:'#1a1d2e',bg3:'#222538',bg4:'#2a2e45'},navy:{bg0:'#080e1a',bg1:'#0d1526',bg2:'#122040',bg3:'#182a55',bg4:'#1e3570'},warm:{bg0:'#100800',bg1:'#1a1000',bg2:'#251800',bg3:'#302200',bg4:'#3c2c00'}};
+  var th=T[t];if(!th)return;
+  Object.keys(th).forEach(function(k){document.documentElement.style.setProperty('--'+k,th[k]);});
+}
+
+// ── LANG ──
+var LANG='ar';
+function setLang(l){LANG=l;var s=document.getElementById('langSel');if(s)s.value=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';toast('🌐 Language changed');}
+
+// ── OFFICE GATE ──
+var OFFICE_PASS = '9999'; // كلمة مرور المكتب — غيّرها من الإعدادات
+var _pinVal = '';
+
+function pinPress(n) {
+  if (_pinVal.length >= 4) return;
+  _pinVal += n;
+  _updatePinDots();
+  if (_pinVal.length === 4) setTimeout(checkOffPin, 180);
+}
+
+function pinDel() {
+  _pinVal = _pinVal.slice(0, -1);
+  _updatePinDots();
+}
+
+function _updatePinDots() {
+  for (var i = 0; i < 4; i++) {
+    var d = document.getElementById('pd' + i);
+    if (d) d.classList.toggle('filled', i < _pinVal.length);
+  }
+}
+
+function tryOffice(btn) {
+  // Admin & manager go directly — they already proved identity at login
+  var isAdmin = S.user && ['admin','manager'].indexOf(S.user.role) >= 0;
+  if (isAdmin) { goPage('office', btn); return; }
+  // All other roles (cashier, waiter, kitchen) need office PIN
+  _pinVal = '';
+  _updatePinDots();
+  var err = document.getElementById('offPinErr');
+  if (err) err.style.display = 'none';
+  var gate = document.getElementById('offGate');
+  if (gate) gate.classList.add('open');
+}
+
+function checkOffPin() {
+  if (_pinVal === OFFICE_PASS) {
+    document.getElementById('offGate').classList.remove('open');
+    _pinVal = '';
+    _updatePinDots();
+    goPage('office', document.getElementById('mn-office') || document.getElementById('sbn-office'));
+    toast('✅ مرحباً في مكتب الإدارة');
+  } else {
+    var err = document.getElementById('offPinErr');
+    if (err) { err.style.display = 'block'; setTimeout(function(){ err.style.display='none'; }, 1500); }
+    var gate = document.querySelector('.off-gate');
+    if (gate) {
+      gate.style.transition = 'none';
+      var s = 0;
+      var iv = setInterval(function() {
+        s++;
+        gate.style.transform = s % 2 === 0 ? 'translateX(8px)' : 'translateX(-8px)';
+        if (s >= 6) { clearInterval(iv); gate.style.transform = ''; gate.style.transition = ''; }
+      }, 60);
+    }
+    _pinVal = '';
+    setTimeout(_updatePinDots, 400);
+  }
+}
+
+function closeOffGate() {
+  document.getElementById('offGate').classList.remove('open');
+  _pinVal = '';
+  _updatePinDots();
+}
+
+function changeOfficePass() {
+  var o = document.getElementById('oldOffPass') ? document.getElementById('oldOffPass').value.trim() : '';
+  var n = document.getElementById('newOffPass') ? document.getElementById('newOffPass').value : '';
+  if (o !== OFFICE_PASS) { toast('❌ كلمة المرور الحالية غلط'); return; }
+  if (!n || n.length < 4) { toast('❌ كلمة مرور قصيرة'); return; }
+  OFFICE_PASS = n;
+  if (document.getElementById('oldOffPass')) document.getElementById('oldOffPass').value = '';
+  if (document.getElementById('newOffPass')) document.getElementById('newOffPass').value = '';
+  toast('✅ تم تغيير كلمة مرور المكتب');
+}
+// Safe event listeners — only attach if element exists
+var _lp = document.getElementById('lP');
+if(_lp) _lp.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+var _offPin = document.getElementById('offPin');
+if(_offPin) _offPin.addEventListener('keydown', function(e){ if(e.key==='Enter') checkOffPin(); });
+function changeEmpPass(){var s=document.getElementById('chgEmpSel'),n=document.getElementById('newEmpPass').value;if(!s.value||!n){toast('❌ اختر موظف وأدخل كلمة المرور');return;}var id=parseInt(s.value);for(var i=0;i<S.emps.length;i++){if(S.emps[i].id===id){S.emps[i].pass=n;break;}}document.getElementById('newEmpPass').value='';toast('✅ تم تغيير كلمة مرور '+s.options[s.selectedIndex].text);}
+
+// ── AUTH ──
+var USERS={admin:{pass:'2602',name:'مدير النظام',role:'admin',rar:'مدير النظام',ini:'م'},manager:{pass:'mgr123',name:'أحمد المدير',role:'manager',rar:'مدير',ini:'أ'},cashier1:{pass:'cash1',name:'ليلى كاشير',role:'cashier',rar:'كاشير',ini:'ل'},waiter1:{pass:'wait1',name:'محمد النادل',role:'waiter',rar:'نادل',ini:'م'},kitchen1:{pass:'kds1',name:'عمر المطبخ',role:'kitchen',rar:'مطبخ',ini:'ع'}};
+
+// ── STATE ──
+var S={user:null,cart:[],table:'',orderType:'صالة',disc:{on:false,type:'pct',val:0},items:[],emps:[],custs:[],tblSt:{},tblOrders:{},kdsOrders:[],invs:[],shifts:[],printers:[],reservations:[],actLog:[],pendItem:null,selMods:[],activeCat:'الكل',payMethod:'cash',editItemId:null,orderCounter:1042};
+
+function doLogin(){
+  var u=document.getElementById('lU').value.trim();
+  var p=document.getElementById('lP').value.trim();
+  // Try exact match first, then lowercase
+  var uo=USERS[u]||USERS[u.toLowerCase()];
+  var e=document.getElementById('lErr');
+  if(!uo||uo.pass!==p){
+    e.style.display='block';
+    e.textContent='❌ اسم المستخدم أو كلمة المرور غلط';
+    // Shake login box
+    var box=document.querySelector('.lbox');
+    if(box){box.style.transform='translateX(-8px)';setTimeout(function(){box.style.transform='translateX(8px)';setTimeout(function(){box.style.transform='';},80);},80);}
+    setTimeout(function(){e.style.display='none';},3000);
+    return;
+  }
+  S.user=Object.assign({},uo,{username:u});
+  document.getElementById('loginWrap').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('sbAv').textContent=uo.ini;
+  var cc=document.getElementById('cartCashier');if(cc)cc.textContent=uo.name;
+  if(uo.role==='kitchen'){
+    document.querySelectorAll('.sbn').forEach(function(b){b.style.display='none';});
+    var kb=document.getElementById('sbn-kds');if(kb)kb.style.display='flex';
+    goPage('kds',null);return;
+  }
+  initApp();
+  logAct('login','دخول: '+uo.name,'دور: '+uo.rar);
+}
+function doLogout(){if(confirm('تسجيل الخروج؟'))location.reload();}
+// (Enter key handled above)
+
+// ── INIT ──
+function initApp(){
+  buildItems();buildEmps();buildCusts();buildTblSt();buildKDS();buildInvs();buildPrinters();buildReservations();
+  renderTblSel();renderMenuCats();renderMenuGrid();renderTables();renderKDS();
+  renderTrend();renderRecentOrders();renderEmps();renderCusts();renderReports();
+  renderMgmt();renderTblMgmt();renderShifts();renderInvs();renderPrinters();
+  renderChgEmpSel();renderResList();
+  startClock();updOrdNum();
+  // Mobile setup
+  setupMobile();
+}
+
+// ── MOBILE ──
+function isMob(){return window.innerWidth<=768;}
+
+function setupMobile(){
+  if(isMob()){
+    document.getElementById('mobNav').style.display='flex';
+    updFab();
+  }
+  window.addEventListener('resize',function(){
+    if(isMob()){document.getElementById('mobNav').style.display='flex';}
+    else{document.getElementById('mobNav').style.display='none';document.getElementById('cartFab').style.display='none';closeCart();}
+    updFab();
+  });
+}
+
+// Open cart (mobile = fullscreen popup)
+function openCart(){
+  document.getElementById('cartPanel').classList.add('mob-open');
+  document.getElementById('cartFab').style.display='none';
+}
+// Close cart (mobile)
+function closeCart(){
+  document.getElementById('cartPanel').classList.remove('mob-open');
+  if(isMob())updFab();
+}
+
+function updFab(){
+  var total=S.cart.reduce(function(a,i){return a+i.qty;},0);
+  var fab=document.getElementById('cartFab');
+  var fc=document.getElementById('fabCount');
+  var mbOrd=document.getElementById('mbOrd');
+  if(fc)fc.textContent=total;
+  if(mbOrd)mbOrd.classList.toggle('on',total>0);
+  if(fab){
+    var cartOpen=document.getElementById('cartPanel').classList.contains('mob-open');
+    fab.style.display=(isMob()&&total>0&&!cartOpen)?'flex':'none';
+  }
+}
+
+function goPage(name,btn){
+  // Close cart if mobile and going to other page
+  if(isMob()&&name!=='orders'){closeCart();}
+  // Switch page
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('act');});
+  var pg=document.getElementById('pg-'+name);if(pg)pg.classList.add('act');
+  // Desktop sidebar
+  document.querySelectorAll('.sbn').forEach(function(b){b.classList.remove('act');});
+  var sbn=document.getElementById('sbn-'+name);if(sbn)sbn.classList.add('act');
+  // Mobile nav
+  document.querySelectorAll('.mnb').forEach(function(b){b.classList.remove('act');});
+  var mn=document.getElementById('mn-'+name);if(mn)mn.classList.add('act');
+}
+// alias
+var go=goPage;
+
+// ── CLOCK ──
+function startClock(){
+  function upd(){
+    var now=new Date();
+    document.getElementById('tbTime').textContent=now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('tbDate').textContent=now.toLocaleDateString('ar-SA',{weekday:'short',day:'numeric',month:'short'});
+    S.emps.forEach(function(e){if(e.shiftIn){var el=document.getElementById('sdur-'+e.id);if(el){var d=Math.floor((Date.now()-e.shiftIn)/60000);el.textContent=Math.floor(d/60)+'س '+d%60+'د';}}});
+  }
+  upd();setInterval(upd,10000);
+}
+
+// ── TAB ──
+function oTab(sec,btn){
+  document.querySelectorAll('.osec').forEach(function(s){s.classList.remove('act');});
+  var el=document.getElementById('os-'+sec);if(el)el.classList.add('act');
+  document.querySelectorAll('.otab').forEach(function(b){b.classList.remove('act');});
+  if(btn)btn.classList.add('act');
+  if(sec==='tbls')renderTblMgmt();if(sec==='emps')renderEmps();if(sec==='mnu')renderMgmt();if(sec==='rpts')renderReports();if(sec==='invs')renderInvs();
+}
+
+// ── DATA BUILDERS ──
+var CATS=['الكل','أطباق رئيسية','حلويات','فطور','مشروبات ساخنة','كوكتيلات','صودا','سناكات وسندويشات','آيس كريم','سلطات','بوفيات وخدمات','مقبلات'];
+var CAT_COLORS={'الكل':'#f5c842','أطباق رئيسية':'#e8384f','حلويات':'#e91e8c','فطور':'#f39c12','مشروبات ساخنة':'#e67e22','كوكتيلات':'#9b59b6','صودا':'#3498db','سناكات وسندويشات':'#e8384f','آيس كريم':'#00bcd4','سلطات':'#2ecc71','بوفيات وخدمات':'#f5c842','مقبلات':'#27ae60'};
+var MODS=['بدون بصل','بدون ثوم','حار','حار جداً','إضافة جبنة','قليل الملح','بدون ملح','خبز إضافي','مع الأرز','بدون أرز','وسط','تقديم بارد','بدون صوص'];
+
+function buildItems(){
+  var raw=[['مشاوي مشكلة','أطباق رئيسية',8.5,'🥩'],['دجاج مشوي','أطباق رئيسية',6.5,'🍗'],['كباب حلبي','أطباق رئيسية',7,'🍢'],['منسف لحم','أطباق رئيسية',12,'🫕'],['مقلوبة دجاج','أطباق رئيسية',7.5,'🍲'],['شاورما لحم','أطباق رئيسية',5.5,'🌯'],['ستيك برازيلي','أطباق رئيسية',14,'🥩'],['فراخ بالليمون','أطباق رئيسية',7,'🍋'],['لحم بعجين','أطباق رئيسية',4.5,'🥙'],['دجاج كريمة','أطباق رئيسية',8,'🍗'],['كنافة نابلسية','حلويات',3.5,'🍯'],['تيراميسو','حلويات',4,'🎂'],['كيك شوكولاتة','حلويات',3.5,'🍰'],['وربات بالقشطة','حلويات',3,'🥐'],['أم علي','حلويات',3.5,'🥧'],['بانا كوتا','حلويات',4.5,'🍮'],['مولتن كيك','حلويات',5,'🎂'],['مهلبية','حلويات',2.5,'🍮'],['بقلاوة','حلويات',3,'🍯'],['بروفيترول','حلويات',4,'🍩'],['فطور كاسل','فطور',6,'🍳'],['فول مدمس','فطور',2.5,'🫘'],['فلافل','فطور',2,'🧆'],['لبنة بالزيت','فطور',3,'🧀'],['بيض بالجبنة','فطور',3.5,'🍳'],['مناقيش زعتر','فطور',2,'🫓'],['حمص بالطحينة','فطور',2.5,'🥣'],['معجنات مشكلة','فطور',3.5,'🥐'],['جبنة عكاوي','فطور',2,'🧀'],['فتة حمص','فطور',3,'🥘'],['قهوة عربية','مشروبات ساخنة',1.5,'☕'],['أمريكانو','مشروبات ساخنة',2.5,'☕'],['كابتشينو','مشروبات ساخنة',3,'☕'],['لاتيه','مشروبات ساخنة',3,'🥛'],['شاي كرك','مشروبات ساخنة',2,'🍵'],['هوت شوكليت','مشروبات ساخنة',3.5,'🍫'],['زهورات','مشروبات ساخنة',2,'🌸'],['ماكياتو','مشروبات ساخنة',3.5,'☕'],['إسبريسو','مشروبات ساخنة',2,'☕'],['شاي أخضر','مشروبات ساخنة',2,'🍵'],['كوكتيل فراولة','كوكتيلات',3.5,'🍓'],['موهيتو','كوكتيلات',4,'🍃'],['سنغريا','كوكتيلات',4.5,'🍇'],['بيناكولادا','كوكتيلات',4.5,'🥥'],['تروبيكال','كوكتيلات',4,'🌺'],['ليمون نعناع','كوكتيلات',3,'🍋'],['ووترميلون','كوكتيلات',3.5,'🍉'],['فروتي بانش','كوكتيلات',4,'🍹'],['باشن فروت','كوكتيلات',4.5,'🏝️'],['بلو لاغون','كوكتيلات',4.5,'🫐'],['كوكاكولا','صودا',1.5,'🥤'],['بيبسي','صودا',1.5,'🥤'],['سيفن أب','صودا',1.5,'🥤'],['فانتا','صودا',1.5,'🍊'],['ريد بول','صودا',3,'🐂'],['ماء معدني','صودا',0.5,'💧'],['مياه غازية','صودا',1,'🫧'],['عصير طازج','صودا',2.5,'🍊'],['مانجو لاسي','صودا',3,'🥭'],['شوكو ميلك','صودا',2.5,'🍫'],['برغر كلاسيك','سناكات وسندويشات',4.5,'🍔'],['هوت دوج','سناكات وسندويشات',3,'🌭'],['سندويش دجاج','سناكات وسندويشات',3.5,'🥪'],['بيتزا فردية','سناكات وسندويشات',5,'🍕'],['ناغتس دجاج','سناكات وسندويشات',4,'🍗'],['فرايز','سناكات وسندويشات',2,'🍟'],['موزاريلا ستيكس','سناكات وسندويشات',3.5,'🧀'],['رابز','سناكات وسندويشات',3,'🌮'],['سندويش فلافل','سناكات وسندويشات',2,'🥙'],['عرض قهوة+ساندويش','سناكات وسندويشات',5,'☕'],['آيسكريم فانيليا','آيس كريم',2.5,'🍦'],['آيسكريم شوكولاتة','آيس كريم',3,'🍫'],['سوربيه مانجو','آيس كريم',3.5,'🥭'],['كوب مشكل','آيس كريم',4.5,'🍨'],['سنداي','آيس كريم',5,'🍧'],['ميلك شيك','آيس كريم',4,'🥤'],['آيسكريم فراولة','آيس كريم',3,'🍓'],['كورن آيسكريم','آيس كريم',2,'🍦'],['آيسكريم ديسير','آيس كريم',5.5,'🎂'],['بوظة عربية','آيس كريم',3.5,'🍦'],['سلطة سيزر','سلطات',3.5,'🥗'],['سلطة يونانية','سلطات',4,'🫒'],['سلطة فاتوش','سلطات',3,'🥗'],['سلطة تبولة','سلطات',3,'🌿'],['سلطة بلدي','سلطات',2.5,'🥒'],['روكيت بالجبنة','سلطات',4.5,'🥗'],['سلطة نيكواز','سلطات',5,'🐟'],['سلطة فواكه','سلطات',3.5,'🍇'],['سلطة دجاج مشوي','سلطات',5,'🥗'],['كولسلو','سلطات',2.5,'🥬'],['بوفيه فطور','بوفيات وخدمات',15,'🍳'],['بوفيه غداء','بوفيات وخدمات',20,'🍽️'],['باقة مشاوي','بوفيات وخدمات',45,'🥩'],['حفلة خاصة','بوفيات وخدمات',200,'🎉'],['طقم عيد ميلاد','بوفيات وخدمات',50,'🎂'],['بوفيه حلويات','بوفيات وخدمات',12,'🍰'],['خدمة الغرف','بوفيات وخدمات',5,'🛎️'],['بوفيه عشاء','بوفيات وخدمات',22,'🌙'],['باقة رومانسية','بوفيات وخدمات',80,'❤️'],['ضيافة اجتماع','بوفيات وخدمات',35,'🤝'],['حمص بالطحينة','مقبلات',2.5,'🥣'],['متبل','مقبلات',2.5,'🍆'],['بابا غنوج','مقبلات',3,'🍆'],['ورق عنب','مقبلات',4,'🌿'],['كيبة مقلية','مقبلات',3.5,'🥙'],['سمبوسك','مقبلات',3,'🥟'],['فلافل مشكل','مقبلات',2.5,'🧆'],['براتا خبز','مقبلات',1.5,'🫓'],['مشهويات مشكلة','مقبلات',6,'🍱'],['فتوش مقبلات','مقبلات',3,'🥗']];
+  S.items=raw.map(function(r,i){return{id:i+1,name:r[0],cat:r[1],price:r[2],emoji:r[3],avail:true,img:null,hot:i<3};});
+}
+function buildEmps(){S.emps=[{id:1,name:'مدير النظام',role:'admin',pass:'2602',phone:'0799000001',start:'2020-01-01',active:true,shiftIn:null,totalH:0},{id:2,name:'أحمد المدير',role:'manager',pass:'mgr123',phone:'0799000002',start:'2021-03-15',active:true,shiftIn:Date.now()-7200000,totalH:180},{id:3,name:'ليلى كاشير',role:'cashier',pass:'cash1',phone:'0799000003',start:'2022-06-01',active:true,shiftIn:Date.now()-14400000,totalH:320},{id:4,name:'محمد النادل',role:'waiter',pass:'wait1',phone:'0799000004',start:'2023-01-10',active:true,shiftIn:null,totalH:210},{id:5,name:'عمر المطبخ',role:'kitchen',pass:'kds1',phone:'0799000005',start:'2022-09-20',active:false,shiftIn:null,totalH:95}];}
+function buildCusts(){S.custs=[{id:1,name:'خالد الشمري',phone:'0799111111',note:'حساسية من المكسرات',pts:320,ords:18},{id:2,name:'سارة العمري',phone:'0799222222',note:'نباتية',pts:150,ords:9},{id:3,name:'رامي أبو خالد',phone:'0799333333',note:'',pts:490,ords:31},{id:4,name:'منى الحسن',phone:'0799444444',note:'سكري - بدون سكر',pts:80,ords:5}];}
+function buildTblSt(){
+  for(var i=1;i<=200;i++){
+    var r=Math.random();S.tblSt[i]=r<.55?'free':r<.82?'busy':'res';
+    if(S.tblSt[i]==='busy'&&S.items.length>0){var it1=S.items[Math.floor(Math.random()*10)],it2=S.items[Math.floor(Math.random()*10)+30];S.tblOrders[i]={tableNum:i,items:[{id:it1.id,name:it1.name,emoji:it1.emoji,price:it1.price,qty:Math.ceil(Math.random()*3),note:''},{id:it2.id,name:it2.name,emoji:it2.emoji,price:it2.price,qty:Math.ceil(Math.random()*2),note:''}],openedAt:Date.now()-Math.random()*3600000};}
+  }
+}
+function buildKDS(){S.kdsOrders=[{id:'#001',table:'طاولة 12',st:'no',el:180,type:'صالة',items:[{n:'مشاوي مشكلة',q:2,nt:'حار'},{n:'كباب حلبي',q:1,nt:''}]},{id:'#002',table:'طاولة 7',st:'pr',el:480,type:'صالة',items:[{n:'منسف لحم',q:1,nt:'وسط'},{n:'سلطة فاتوش',q:2,nt:''}]},{id:'#003',table:'سفري',st:'no',el:60,type:'سفري',items:[{n:'فطور كاسل',q:3,nt:''}]},{id:'#004',table:'طاولة 5',st:'rd',el:900,type:'صالة',items:[{n:'دجاج مشوي',q:1,nt:'بدون بصل'}]}];}
+function buildInvs(){var m=['كاش','بطاقة','محفظة'];var t=[5,7,12,18,22,34];var c=['ليلى','أحمد','محمد'];for(var i=1;i<=14;i++){S.invs.push({id:'INV-'+(1000+i),table:'طاولة '+t[i%t.length],cashier:c[i%c.length],amount:(Math.random()*50+10).toFixed(3),method:m[i%m.length],time:new Date(Date.now()-i*1800000).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}),items:[{name:'مشاوي مشكلة',qty:2,price:8.5},{name:'كابتشينو',qty:1,price:3}]});}}
+function buildPrinters(){S.printers=[{id:1,name:'طابعة الكاشير',ip:'192.168.1.100',dept:'cashier',deptAr:'كاشير',size:'80mm',online:true},{id:2,name:'طابعة المطبخ',ip:'192.168.1.101',dept:'kitchen',deptAr:'مطبخ',size:'80mm',online:true},{id:3,name:'طابعة البار',ip:'192.168.1.102',dept:'bar',deptAr:'بار',size:'58mm',online:false},{id:4,name:'طابعة الأرجيلة',ip:'192.168.1.103',dept:'hookah',deptAr:'أرجيلة',size:'58mm',online:true}];}
+function buildReservations(){
+  var today=new Date().toISOString().split('T')[0];
+  S.reservations=[{id:1,name:'خالد الشمري',phone:'0799111111',date:today,time:'13:00',pax:4,table:12,note:'عيد ميلاد',status:'confirmed'},{id:2,name:'سارة العمري',phone:'0799222222',date:today,time:'19:30',pax:2,table:8,note:'',status:'confirmed'},{id:3,name:'منى الحسن',phone:'0799444444',date:today,time:'20:00',pax:6,table:0,note:'حساسية مكسرات',status:'pending'}];
+}
+
+// ── ORD NUM ──
+function updOrdNum(){document.getElementById('orderNum').textContent='#'+S.orderCounter;}
+
+// ── TABLE SELECT ──
+function renderTblSel(){
+  var sel=document.getElementById('tblSel');sel.innerHTML='<option value="">🪑 اختر طاولة</option>';
+  for(var i=1;i<=200;i++){var st=S.tblSt[i];var op=document.createElement('option');op.value=i;op.textContent='طاولة '+i+' '+(st==='busy'?'🔴':st==='res'?'🟡':'🟢');sel.appendChild(op);}
+}
+function pickTbl(v){S.table=v;}
+function setOT(t,btn){S.orderType=t;document.querySelectorAll('.ctb').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');}
+
+// ── MENU CATS ──
+function renderMenuCats(){
+  var bar=document.getElementById('menuCats');bar.innerHTML='';
+  CATS.forEach(function(c){
+    var b=document.createElement('button');b.className='mcat'+(c===S.activeCat?' act':'');
+    b.innerHTML='<span class="mcat-dot" style="background:'+(CAT_COLORS[c]||'#f5c842')+'"></span>'+c;
+    b.onclick=function(){S.activeCat=c;document.querySelectorAll('#menuCats .mcat').forEach(function(x){x.classList.remove('act');});b.classList.add('act');renderMenuGrid();};
+    bar.appendChild(b);
+  });
+}
+
+// ── MENU GRID ──
+function renderMenuGrid(list){
+  var grid=document.getElementById('menuGrid');
+  var items=(list||S.items).filter(function(i){return(S.activeCat==='الكل'||i.cat===S.activeCat)&&i.avail!==false;});
+  grid.innerHTML='';
+  items.forEach(function(item){
+    var d=document.createElement('div');d.className='mi';d.dataset.name=item.name;
+    d.innerHTML='<div class="mi-img">'+(item.img?'<img src="'+item.img+'" alt="">':item.emoji)+(item.hot?'<div class="mi-badge">الأكثر طلباً</div>':'')+'</div><div class="mi-bot"><div class="mi-nm">'+item.name+'</div><div class="mi-row"><span class="mi-pr">'+item.price.toFixed(3)+' <small style="font-size:11px">د.أ</small></span><button class="mi-add" onclick="event.stopPropagation();quickAdd('+item.id+')">+</button></div></div>';
+    d.onclick=function(){openMod(item);};
+    grid.appendChild(d);
+  });
+}
+function filterMenu(q){var ql=q.toLowerCase();document.querySelectorAll('#menuGrid .mi').forEach(function(el){el.style.display=el.dataset.name.toLowerCase().indexOf(ql)>=0?'':'none';});}
+function quickAdd(id){var item=S.items.find(function(i){return i.id===id;});if(item)addCartItem(item,'');}
+
+// ── MODIFIER ──
+function openMod(item){
+  S.pendItem=item;S.selMods=[];
+  document.getElementById('modT').textContent='✏️ '+item.name+' · '+item.price.toFixed(3)+' د.أ';
+  var chips=document.getElementById('modChips');chips.innerHTML='';
+  MODS.forEach(function(m){var c=document.createElement('span');c.className='mchip';c.textContent=m;c.onclick=function(){c.classList.toggle('sel');S.selMods=c.classList.contains('sel')?S.selMods.concat([m]):S.selMods.filter(function(x){return x!==m;});};chips.appendChild(c);});
+  document.getElementById('modNote').value='';
+  openOv('ovMod');
+}
+function confirmAdd(){
+  var item=S.pendItem;
+  var note=S.selMods.concat([document.getElementById('modNote').value.trim()]).filter(Boolean).join(' — ');
+  addCartItem(item,note);
+  closeOv('ovMod');
+  toast('✅ تمت إضافة '+item.name);
+}
+
+// ── CART ──
+function addCartItem(item,note){
+  note=note||'';
+  var ex=S.cart.find(function(i){return i.id===item.id&&i.note===note;});
+  if(ex){ex.qty++;}else{var o=Object.assign({},item);o.qty=1;o.note=note;S.cart.push(o);}
+  renderCart();updFab();
+  // Mobile: open cart automatically
+  if(isMob()){setTimeout(function(){openCart();},100);}
+}
+
+function renderCart(){
+  var c=document.getElementById('cartList');
+  if(!S.cart.length){c.innerHTML='<div class="c-empty"><div class="c-empty-i">🍽️</div><div class="c-empty-t">اختر أصنافاً من القائمة</div></div>';updTotals();return;}
+  c.innerHTML='';
+  S.cart.forEach(function(item,idx){
+    var d=document.createElement('div');d.className='ci-row';
+    d.innerHTML='<div class="ci-em">'+item.emoji+'</div><div class="ci-info"><div class="ci-name">'+item.name+'</div><div class="ci-unit">'+item.price.toFixed(3)+' د.أ للوحدة</div>'+(item.note?'<div class="ci-note">📝 '+item.note+'</div>':'')+'</div><div class="ci-qty"><button class="qb minus" onclick="chgQ('+idx+',-1)">−</button><span class="qn">'+item.qty+'</span><button class="qb plus" onclick="chgQ('+idx+',1)">+</button></div><div class="ci-total">'+(item.price*item.qty).toFixed(3)+'<small style="font-size:10px;color:var(--t3);display:block"> د.أ</small></div>';
+    c.appendChild(d);
+  });
+  updTotals();
+}
+
+function chgQ(idx,d){
+  if(S.cart[idx])S.cart[idx].qty+=d;
+  if(S.cart[idx]&&S.cart[idx].qty<=0)S.cart.splice(idx,1);
+  renderCart();updFab();
+}
+
+function clearCart(){
+  if(!S.cart.length)return;
+  if(!confirm('مسح الطلب؟'))return;
+  S.cart=[];S.disc={on:false,type:'pct',val:0};
+  renderCart();updFab();
+  if(isMob())closeCart();
+}
+
+function updTotals(){
+  var sub=S.cart.reduce(function(s,i){return s+i.price*i.qty;},0);
+  var svc=sub*.10,tax=sub*.16,disc=0;
+  if(S.disc.on&&S.disc.val>0){
+    disc=S.disc.type==='pct'?sub*(S.disc.val/100):S.disc.val;
+    document.getElementById('dRow').style.display='flex';
+    document.getElementById('dLbl').textContent='خصم '+(S.disc.type==='pct'?S.disc.val+'%':S.disc.val+' د.أ');
+    document.getElementById('tDisc').textContent='-'+disc.toFixed(3)+' د.أ';
+  } else {document.getElementById('dRow').style.display='none';}
+  var grand=sub+svc+tax-disc;
+  document.getElementById('tSub').textContent=sub.toFixed(3)+' د.أ';
+  document.getElementById('tSvc').textContent=svc.toFixed(3)+' د.أ';
+  document.getElementById('tTax').textContent=tax.toFixed(3)+' د.أ';
+  document.getElementById('tGrand').innerHTML=grand.toFixed(3)+' <small style="font-size:16px">د.أ</small>';
+  var total=S.cart.reduce(function(a,i){return a+i.qty;},0);
+  document.getElementById('payCount').textContent=total+(total===1?' صنف':' أصناف');
+  document.getElementById('bOrd').classList.toggle('on',total>0);
+  calcChg();
+}
+
+// ── CASH ──
+function calcChg(){
+  var rec=parseFloat(document.getElementById('cashIn').value)||0;
+  var grand=parseFloat((document.getElementById('tGrand').textContent||'0').replace(/[^\d.]/g,''))||0;
+  var chg=rec-grand;
+  var el=document.getElementById('cashChg');
+  el.textContent=rec===0?'الباقي':Math.abs(chg).toFixed(3)+' د.أ';
+  el.className='cb-chg'+(chg<0?' neg':'');
+}
+function qc(n){document.getElementById('cashIn').value=n;calcChg();}
+function qcE(){var g=parseFloat((document.getElementById('tGrand').textContent||'0').replace(/[^\d.]/g,''))||0;document.getElementById('cashIn').value=g.toFixed(3);calcChg();}
+
+// ── PRINTERS ──
+function togPr(idx,name){var b=document.getElementById('pr'+idx);b.classList.toggle('on');}
+function renderPrinters(){
+  var el=document.getElementById('printersList');if(!el)return;
+  el.innerHTML=S.printers.map(function(p){return '<div class="printer-row"><div style="font-size:20px;width:28px">🖨️</div><div style="flex:1"><div style="font-size:14px;font-weight:700">'+p.name+'</div><div style="font-size:11px;color:var(--t3);direction:ltr">'+p.ip+' · '+p.size+'</div></div><span class="badge '+(p.online?'b-green':'b-red')+'">'+(p.online?'متصلة':'غير متصلة')+'</span></div>';}).join('');
+}
+function savePrinter(){
+  var n=document.getElementById('prtN').value.trim(),ip=document.getElementById('prtIP').value.trim(),dept=document.getElementById('prtDept').value,size=document.getElementById('prtSize').value;
+  var deptAr={cashier:'كاشير',kitchen:'مطبخ',bar:'بار',hookah:'أرجيلة',guest:'زبون'}[dept]||dept;
+  if(!n||!ip){toast('❌ أدخل الاسم والـ IP');return;}
+  S.printers.push({id:Date.now(),name:n,ip:ip,dept:dept,deptAr:deptAr,size:size,online:true});
+  closeOv('ovAddPrinter');renderPrinters();toast('✅ تمت إضافة '+n);
+}
+
+// ── AUTO PRINT ──
+function getAutoPrint(){
+  return S.printers.filter(function(p){return p.online&&(p.dept==='cashier'||p.dept==='kitchen');}).map(function(p){return p.deptAr;}).join(' + ')||'كاشير + مطبخ';
+}
+
+// ── DISCOUNT ──
+var _dType='pct';
+function dTyp(t){_dType=t;document.getElementById('dPB').style.borderColor=t==='pct'?'var(--gold)':'';document.getElementById('dAB').style.borderColor=t==='amt'?'var(--gold)':'';}
+function applyDisc(){var v=parseFloat(document.getElementById('discV').value);if(!v||v<=0){toast('❌ أدخل قيمة');return;}S.disc={on:true,type:_dType,val:v};updTotals();closeOv('ovDisc');logAct('disc','خصم '+(v)+(S.disc.type==='pct'?'%':' د.أ'),'');toast('✅ تم الخصم');}
+function remDisc(){S.disc={on:false,type:'pct',val:0};updTotals();closeOv('ovDisc');toast('🗑️ تم إزالة الخصم');}
+function doSplit(n){var g=parseFloat((document.getElementById('tGrand').textContent||'0').replace(/[^\d.]/g,''))||0;document.getElementById('splitR').textContent='كل شخص يدفع: '+(g/n).toFixed(3)+' د.أ';}
+
+// ── PAYMENT ──
+function openPay(){
+  if(!S.cart.length){toast('❌ الطلب فارغ!');return;}
+  var g=parseFloat((document.getElementById('tGrand').textContent||'0').replace(/[^\d.]/g,''))||0;
+  document.getElementById('payAmt').textContent=g.toFixed(3);
+  openOv('ovPay');
+}
+function selPay(btn,m){S.payMethod=m;document.querySelectorAll('.pm').forEach(function(b){b.classList.remove('sel');});btn.classList.add('sel');}
+
+function confirmPay(){
+  var num='#'+String(S.orderCounter).padStart(4,'0');
+  var grand=parseFloat((document.getElementById('tGrand').textContent||'0').replace(/[^\d.]/g,''))||0;
+  var printers=getAutoPrint();
+  S.kdsOrders.unshift({id:num,table:S.table?'طاولة '+S.table:S.orderType,st:'no',el:0,type:S.orderType,items:S.cart.map(function(i){return{n:i.name,q:i.qty,nt:i.note};})});
+  if(S.table){S.tblSt[S.table]='busy';S.tblOrders[S.table]={tableNum:S.table,items:S.cart.map(function(i){return Object.assign({},i);}),openedAt:Date.now(),orderNum:num};renderTables();renderTblSel();}
+  var pmMap={cash:'كاش',card:'بطاقة',wallet:'محفظة',credit:'دين'};
+  var inv={id:'INV-'+Date.now(),table:S.table?'طاولة '+S.table:S.orderType,cashier:S.user?S.user.name:'',amount:grand.toFixed(3),method:pmMap[S.payMethod]||'كاش',printers:printers,time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}),items:S.cart.map(function(i){return{name:i.name,qty:i.qty,price:i.price};})};
+  S.invs.unshift(inv);
+  logAct('pay','دفع '+grand.toFixed(3)+' د.أ','طاولة '+(S.table||S.orderType)+' — '+pmMap[S.payMethod]);
+  closeOv('ovPay');
+  toast('✅ الطلب '+num+' → '+printers);
+  document.getElementById('bKds').classList.add('on');
+  S.orderCounter++;updOrdNum();
+  S.cart=[];S.disc={on:false,type:'pct',val:0};S.table='';
+  document.getElementById('tblSel').value='';pickTbl('');
+  renderCart();updFab();renderKDS();renderInvs();
+  if(isMob())closeCart();
+}
+
+// ── BILL PREVIEW (from cart) ──
+function openBillPrev(){
+  var lines=S.cart.map(function(i){return i.qty+'× '+i.name+'   '+(i.price*i.qty).toFixed(3)+' د.أ';}).join('\n');
+  var g=parseFloat((document.getElementById('tGrand').textContent||'0').replace(/[^\d.]/g,''))||0;
+  var t=new Date().toLocaleString('ar');
+  var content='━━━━━━━━━━━━━━━━━━━━━━\n   🍽️ CASTLE VIEW\n   Restaurant & Café\n       عجلون\n━━━━━━━━━━━━━━━━━━━━━━\nالكاشير: '+(S.user?S.user.name:'—')+'\nالطاولة: '+(S.table?'طاولة '+S.table:S.orderType)+'\n──────────────────────\n'+lines+'\n──────────────────────\nالمجموع: '+document.getElementById('tSub').textContent+'\nالخدمة:  '+document.getElementById('tSvc').textContent+'\nالضريبة: '+document.getElementById('tTax').textContent+'\n━━━━━━━━━━━━━━━━━━━━━━\nالإجمالي: '+g.toFixed(3)+' د.أ\n━━━━━━━━━━━━━━━━━━━━━━\n  شكراً لزيارتكم 🌟\n━━━━━━━━━━━━━━━━━━━━━━';
+  document.getElementById('billC').textContent=content;
+  document.getElementById('billC').contentEditable='false';
+  document.getElementById('billEditBtn').textContent='✏️ تعديل';
+  openOv('ovBill');
+}
+function togBillEdit(){var el=document.getElementById('billC'),btn=document.getElementById('billEditBtn'),ed=el.contentEditable==='true';el.contentEditable=ed?'false':'true';btn.textContent=ed?'✏️ تعديل':'🔒 قفل';if(!ed)el.focus();}
+function doPrint(){
+  var el=document.getElementById('billC');
+  if(!el){toast('❌ افتح الفاتورة أولاً');return;}
+  var txt=el.innerText||el.textContent||'لا يوجد محتوى';
+  _printText(txt);
+}
+
+// ── TABLES ──
+function renderTables(){
+  var g=document.getElementById('tablesGrid');if(!g)return;
+  g.innerHTML='';var fr=0,bu=0,re=0;
+  for(var i=1;i<=200;i++){
+    var st=S.tblSt[i];if(st==='free')fr++;else if(st==='busy')bu++;else re++;
+    var d=document.createElement('div');d.className='tc '+(st==='res'?'res':st);
+    var stxt={free:'فارغة',busy:'مشغولة',res:'محجوزة'}[st];
+    var ord=S.tblOrders[i];
+    d.innerHTML='<div class="tc-n">'+i+'</div><div class="tc-s">'+stxt+'</div>'+(ord?'<div class="tc-a">'+(ord.items.reduce(function(s,x){return s+x.price*x.qty;},0)*1.26).toFixed(0)+' د.أ</div>':'')+(ord?'<div class="tc-it">'+ord.items.length+' صنف</div>':'');
+    (function(idx,s){d.onclick=function(){
+      if(s==='free'||s==='res'){S.tblSt[idx]='busy';if(!S.tblOrders[idx])S.tblOrders[idx]={tableNum:idx,items:[],openedAt:Date.now()};document.getElementById('tblSel').value=idx;pickTbl(idx);goPage('orders',null);renderTables();renderTblSel();toast('✅ طاولة '+idx+' — ابدأ الطلب');}
+      else{
+        // Busy: load order into cart directly
+        var ord=S.tblOrders[idx];
+        if(ord&&ord.items.length){S.cart=ord.items.map(function(i){return Object.assign({},i);});renderCart();updFab();}
+        S.table=idx;document.getElementById('tblSel').value=idx;pickTbl(idx);
+        goPage('orders',null);
+        toast('\u25CF \u7637\u2fe2 '+idx+(ord?' · '+ord.items.length+' \u5c71\u5c01':''));
+      }
+    };})(i,st);
+    g.appendChild(d);
+  }
+  var lf=document.getElementById('legF'),lb=document.getElementById('legB'),lr=document.getElementById('legR');
+  if(lf)lf.textContent=fr;if(lb)lb.textContent=bu;if(lr)lr.textContent=re;
+}
+function openTblOrd(tn){
+  var ord=S.tblOrders[tn];if(!ord)return;
+  document.getElementById('toTitle').textContent='طاولة '+tn;
+  var el=Math.floor((Date.now()-ord.openedAt)/60000);
+  document.getElementById('toMeta').textContent='مفتوحة منذ '+el+' دقيقة'+(ord.orderNum?' · '+ord.orderNum:'');
+  document.getElementById('toItems').innerHTML=ord.items.length?ord.items.map(function(it){return '<div class="toi"><div class="toi-em">'+it.emoji+'</div><div class="toi-n">'+it.name+'</div><div class="toi-q">×'+it.qty+'</div><div class="toi-p">'+(it.price*it.qty).toFixed(3)+' د.أ</div></div>';}).join(''):'<div style="text-align:center;color:var(--t3);padding:20px">لا يوجد أصناف</div>';
+  document.getElementById('toTotal').textContent=(ord.items.reduce(function(s,i){return s+i.price*i.qty;},0)*1.26).toFixed(3)+' د.أ';
+  document.getElementById('ovTblOrd').dataset.tbl=tn;
+  openOv('ovTblOrd');
+}
+function payTblOrd(){var tn=document.getElementById('ovTblOrd').dataset.tbl;closeOv('ovTblOrd');var ord=S.tblOrders[tn];if(ord&&ord.items.length){S.cart=ord.items.map(function(i){return Object.assign({},i);});S.table=tn;document.getElementById('tblSel').value=tn;pickTbl(tn);renderCart();updFab();}goPage('orders',null);openPay();}
+function addToTblOrd(){var tn=document.getElementById('ovTblOrd').dataset.tbl;closeOv('ovTblOrd');S.table=tn;document.getElementById('tblSel').value=tn;pickTbl(tn);goPage('orders',null);toast('➕ أضف أصناف لطاولة '+tn);}
+function openReserve(){var n=prompt('رقم الطاولة للحجز (1-200):');if(n&&+n>=1&&+n<=200){S.tblSt[+n]='res';renderTables();renderTblSel();renderTblMgmt();toast('✅ تم حجز طاولة '+n);}}
+function renderTblMgmt(){
+  var g=document.getElementById('tmG');if(!g)return;
+  var fr=0,bu=0,re=0;g.innerHTML='';
+  for(var i=1;i<=200;i++){var st=S.tblSt[i];if(st==='free')fr++;else if(st==='busy')bu++;else re++;
+    var d=document.createElement('div');d.className='tc '+(st==='res'?'res':st);
+    var stxt={free:'فارغة',busy:'مشغولة',res:'محجوزة'}[st];
+    d.innerHTML='<div style="font-size:17px;font-weight:900">'+i+'</div><div style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;background:'+(st==='free'?'var(--grnd)':st==='busy'?'var(--redd)':'var(--gdim)')+';color:'+(st==='free'?'var(--green)':st==='busy'?'var(--red)':'var(--gold)')+'">'+stxt+'</div>';
+    (function(idx){d.onclick=function(){var opts=['free','busy','res'];S.tblSt[idx]=opts[(opts.indexOf(S.tblSt[idx])+1)%3];renderTblMgmt();renderTables();renderTblSel();};})(i);
+    g.appendChild(d);
+  }
+  var tf=document.getElementById('tmF'),tb=document.getElementById('tmB'),tr=document.getElementById('tmR');
+  if(tf)tf.textContent=fr;if(tb)tb.textContent=bu;if(tr)tr.textContent=re;
+}
+
+// ── KDS ──
+var KDS_AR={no:'طلب جديد',pr:'يُحضَّر',rd:'جاهز ✓'};
+var KDS_BTN={no:'▶ بدء التحضير',pr:'✓ اكتمل',rd:'✓ تم التسليم'};
+function renderKDS(){
+  var g=document.getElementById('kdsGrid');g.innerHTML='';var cnt={no:0,pr:0,rd:0};
+  S.kdsOrders.forEach(function(o){
+    cnt[o.st]=(cnt[o.st]||0)+1;
+    var card=document.createElement('div');card.className='kc '+o.st;
+    var m=Math.floor(o.el/60),s=o.el%60;
+    var iHtml=o.items.map(function(it){return '<div class="kc-it"><div class="kc-q">×'+it.q+'</div><div><div class="kc-in">'+it.n+'</div>'+(it.nt?'<div class="kc-nt">📝 '+it.nt+'</div>':'')+'</div></div>';}).join('');
+    card.innerHTML='<div class="kc-hd"><div><div class="kc-id">'+o.id+'</div><div class="kc-tbl">'+o.table+' · '+o.type+'</div></div><div style="text-align:left"><div class="kc-bdg">'+KDS_AR[o.st]+'</div><div class="kc-tmr">⏱ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</div></div></div><div class="kc-items">'+iHtml+'</div><div class="kc-ft"><button class="kc-adv" onclick="advKDS(\''+o.id+'\')">'+KDS_BTN[o.st]+'</button></div>';
+    g.appendChild(card);
+  });
+  document.getElementById('kN').textContent=cnt.no||0;document.getElementById('kP').textContent=cnt.pr||0;document.getElementById('kR').textContent=cnt.rd||0;
+  document.getElementById('bKds').classList.toggle('on',cnt.no>0);
+  var mbKds=document.getElementById('mbKds');if(mbKds)mbKds.classList.toggle('on',cnt.no>0);
+}
+function advKDS(id){var o=S.kdsOrders.find(function(x){return x.id===id;});if(!o)return;if(o.st==='no'){o.st='pr';toast('🍳 بدأ تحضير '+id);}else if(o.st==='pr'){o.st='rd';toast('✅ '+id+' جاهز!');}else{S.kdsOrders=S.kdsOrders.filter(function(x){return x.id!==id;});toast('✅ تم تسليم '+id);}renderKDS();}
+setInterval(function(){S.kdsOrders.forEach(function(o){o.el+=15;});var pg=document.getElementById('pg-kds');if(pg&&pg.classList.contains('act'))renderKDS();},15000);
+
+// ── DASHBOARD ──
+function renderTrend(){
+  var items=[{n:'مشاوي مشكلة',em:'🥩',p:'8.500 د.أ',o:47},{n:'منسف لحم',em:'🫕',p:'12.000 د.أ',o:38},{n:'كابتشينو',em:'☕',p:'3.000 د.أ',o:35},{n:'فطور كاسل',em:'🍳',p:'6.000 د.أ',o:31},{n:'كنافة نابلسية',em:'🍯',p:'3.500 د.أ',o:28}];
+  var el=document.getElementById('trendEl');if(!el)return;
+  el.innerHTML=items.map(function(it,i){return '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bg4)"><div style="width:22px;height:22px;border-radius:6px;background:'+(i<3?'var(--gdim)':'var(--bg4)')+';color:'+(i<3?'var(--gold)':'var(--t3)')+';display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">'+(i+1)+'</div><div style="width:36px;height:36px;border-radius:9px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:18px">'+it.em+'</div><div style="flex:1"><div style="font-size:13px;font-weight:700">'+it.n+'</div><div style="font-size:11px;color:var(--t3)">'+it.o+' طلب</div></div><div style="font-size:12px;font-weight:700;direction:ltr">'+it.p+'</div></div>';}).join('');
+}
+function renderRecentOrders(){
+  var rows=[{em:'🥩',n:'مشاوي مشكلة',id:'#1042',tbl:'طاولة 12',pr:'8.500',q:2,sc:'b-gold',st:'معلق'},{em:'🍕',n:'بيتزا فردية',id:'#1041',tbl:'طاولة 7',pr:'5.000',q:1,sc:'b-green',st:'مُسلَّم'},{em:'🍔',n:'برغر كلاسيك',id:'#1040',tbl:'طاولة 5',pr:'4.500',q:2,sc:'b-red',st:'ملغي'},{em:'☕',n:'كابتشينو',id:'#1039',tbl:'طاولة 18',pr:'3.000',q:2,sc:'b-blue',st:'يُحضَّر'}];
+  var el=document.getElementById('rOB');if(!el)return;
+  el.innerHTML=rows.map(function(r){return '<tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:16px">'+r.em+'</div><div><div style="font-weight:700;font-size:13px">'+r.n+'</div><div style="font-size:10px;color:var(--t3)">'+r.id+'</div></div></div></td><td>'+r.tbl+'</td><td dir="ltr" style="font-weight:700">'+r.pr+'×'+r.q+'</td><td><span class="badge '+r.sc+'">'+r.st+'</span></td></tr>';}).join('');
+}
+
+// ── REPORTS ──
+function renderReports(){
+  var items=[{n:'مشاوي مشكلة',p:90,c:47},{n:'منسف لحم',p:73,c:38},{n:'كابتشينو',p:67,c:35},{n:'فطور كاسل',p:60,c:31},{n:'كنافة نابلسية',p:54,c:28}];
+  var el=document.getElementById('rTopEl');
+  if(el)el.innerHTML=items.map(function(i){return '<div class="bar-item"><div class="bar-lbl"><span>'+i.n+'</span><span style="color:var(--gold);font-weight:700">'+i.c+' طلب</span></div><div class="bar-tr"><div class="bar-fi" style="width:'+i.p+'%"></div></div></div>';}).join('');
+  renderInvs();
+}
+
+// ── INVOICES ──
+function renderInvs(){
+  var el=document.getElementById('invB');if(!el)return;
+  el.innerHTML=S.invs.slice(0,14).map(function(inv){
+    return '<tr>'+
+      '<td><span style="font-weight:800;color:var(--gold);font-size:12px">'+inv.id+'</span></td>'+
+      '<td style="font-size:13px">'+inv.table+'</td>'+
+      '<td style="font-size:13px">'+inv.cashier+'</td>'+
+      '<td style="font-weight:800;font-size:13px" dir="ltr">'+inv.amount+' <small style="color:var(--t3)">د.أ</small></td>'+
+      '<td><span class="badge b-green">'+inv.method+'</span></td>'+
+      '<td style="color:var(--t3);font-size:12px">'+inv.time+'</td>'+
+      '<td><div class="inv-acts">'+
+        '<button class="inv-vbtn" onclick="openInv(\''+inv.id+'\',false)">👁</button>'+
+        '<button class="inv-pbtn" onclick="printInvById(\''+inv.id+'\')">🖨️</button>'+
+        '<button class="wa-btn" onclick="openWaForInv(\''+inv.id+'\')" style="padding:5px 9px;font-size:12px">📱</button>'+
+        '<button class="inv-ebtn" title="تعديل — للمدير فقط" onclick="openInv(\''+inv.id+'\',true)">✏️</button>'+
+      '</div></td>'+
+    '</tr>';
+  }).join('');
+}
+
+function openInv(id,editMode){
+  if(editMode&&(!S.user||['admin','manager'].indexOf(S.user.role)<0)){toast('🔒 للمدير فقط');return;}
+  var inv=S.invs.find(function(x){return x.id===id;});if(!inv)return;
+  document.getElementById('invViewId').textContent=inv.id;
+  document.getElementById('invViewAmt').textContent=inv.amount+' د.أ';
+  var lines=inv.items?inv.items.map(function(it){return it.qty+'× '+it.name+'   '+(it.price*it.qty).toFixed(3)+' د.أ';}).join('\n'):'';
+  document.getElementById('invItemsList').innerHTML=inv.items?inv.items.map(function(it){return '<div class="toi"><div class="toi-em">🍽️</div><div class="toi-n">'+it.name+'</div><div class="toi-q">×'+it.qty+'</div><div class="toi-p">'+(it.price*it.qty).toFixed(3)+' د.أ</div></div>';}).join(''):'';
+  document.getElementById('invContent').textContent='━━━━━━━━━━━━━━━━━━━━━━\n   🍽️ CASTLE VIEW\n━━━━━━━━━━━━━━━━━━━━━━\nالفاتورة: '+inv.id+'\nالطاولة: '+inv.table+'\nالكاشير: '+inv.cashier+'\nالوقت: '+inv.time+'\n──────────────────────\n'+lines+'\n──────────────────────\nالإجمالي: '+inv.amount+' د.أ\n━━━━━━━━━━━━━━━━━━━━━━\n  شكراً لزيارتكم 🌟';
+  var eb=document.getElementById('invEditBtn'),bn=document.getElementById('invEditBanner'),ce=document.getElementById('invContent');
+  if(editMode){eb.style.display='inline-flex';bn.style.display='flex';ce.contentEditable='true';ce.style.borderColor='var(--gold)';ce.style.background='var(--bg2)';eb.textContent='🔒 قفل التعديل';}
+  else{eb.style.display='none';bn.style.display='none';ce.contentEditable='false';ce.style.borderColor='';ce.style.background='';}
+  openOv('ovInv');
+}
+function togInvEdit(){var el=document.getElementById('invContent'),btn=document.getElementById('invEditBtn');var ed=el.contentEditable==='true';el.contentEditable=ed?'false':'true';el.style.borderColor=ed?'':'var(--gold)';el.style.background=ed?'':'var(--bg2)';btn.textContent=ed?'✏️ تعديل الأصناف':'🔒 قفل التعديل';if(!ed){el.focus();toast('✏️ يمكنك تعديل الأصناف والأسعار');}else{toast('🔒 تم القفل');}}
+function printInvById(id){
+  var inv=S.invs.find(function(x){return x.id===id;});
+  if(!inv){toast('❌ الفاتورة غير موجودة');return;}
+  var lines=inv.items?inv.items.map(function(it){
+    return it.qty+'x '+it.name+'   '+(it.price*it.qty).toFixed(3)+' د.ا';
+  }).join('\n'):'';
+  var txt=[
+    'CASTLE VIEW Restaurant & Cafe',
+    'عجلون - قرية المساء',
+    '------------------------',
+    'الفاتورة: '+inv.id,
+    'الطاولة: '+inv.table,
+    'الكاشير: '+inv.cashier,
+    'الوقت: '+inv.time,
+    '------------------------',
+    lines,
+    '------------------------',
+    'الاجمالي: '+inv.amount+' د.ا',
+    '========================',
+    '     شكراً لزيارتكم',
+    '========================'
+  ].join('\n');
+  _printText(txt);
+  toast('🖨️ '+inv.id);
+}
+
+// ── MENU MGMT ──
+function renderMgmt(cat){
+  var bar=document.getElementById('mCbar');
+  if(bar&&!bar.children.length){['الكل'].concat(CATS.slice(1)).forEach(function(c){var b=document.createElement('button');b.className='mcat btn-sm'+(c==='الكل'?' act':'');b.innerHTML='<span class="mcat-dot" style="background:'+(CAT_COLORS[c]||'#f5c842')+'"></span>'+c;b.onclick=function(){document.querySelectorAll('#mCbar .mcat').forEach(function(x){x.classList.remove('act');});b.classList.add('act');renderMgmt(c);};bar.appendChild(b);});}
+  var ac=cat||(bar?((bar.querySelector('.act')||{}).textContent||'الكل'):'الكل');
+  var g=document.getElementById('mGrid');if(!g)return;
+  var items=S.items.filter(function(i){return ac==='الكل'||i.cat===ac;});
+  g.innerHTML='';
+  items.forEach(function(item){
+    var d=document.createElement('div');d.className='mgc';
+    d.innerHTML='<div class="mgi-w">'+(item.img?'<img src="'+item.img+'">':item.emoji)+'<div class="mgo"><button class="btn btn-gold btn-xs" onclick="editItm('+item.id+')">✏️</button><button class="btn btn-red btn-xs" onclick="delItm('+item.id+')">🗑️</button></div></div><div class="mgi"><div class="mgi-n">'+item.name+'</div><div class="mgi-p">'+item.price.toFixed(3)+' د.أ</div><div class="tog" onclick="togAvail('+item.id+',this)"><div class="tsw '+(item.avail!==false?'on':'')+'"><div class="tk"></div></div><span class="tl">'+(item.avail!==false?'متاح':'غير متاح')+'</span></div></div>';
+    g.appendChild(d);
+  });
+}
+function togAvail(id,el){var item=S.items.find(function(i){return i.id===id;});if(!item)return;item.avail=!item.avail;var sw=el.querySelector('.tsw'),lb=el.querySelector('.tl');if(sw)sw.classList.toggle('on',item.avail);if(lb)lb.textContent=item.avail?'متاح':'غير متاح';}
+function openAddItem(){S.editItemId=null;document.getElementById('aiT').textContent='➕ إضافة صنف';document.getElementById('aiN').value='';document.getElementById('aiP').value='';document.getElementById('aiE').value='🍽️';document.getElementById('aiPrev').style.display='none';openOv('ovAddItem');}
+function editItm(id){var item=S.items.find(function(i){return i.id===id;});if(!item)return;S.editItemId=id;document.getElementById('aiT').textContent='✏️ تعديل: '+item.name;document.getElementById('aiN').value=item.name;document.getElementById('aiP').value=item.price;document.getElementById('aiE').value=item.emoji;openOv('ovAddItem');}
+function delItm(id){var item=S.items.find(function(i){return i.id===id;});if(!confirm('حذف "'+( item?item.name:'?')+'"؟'))return;S.items=S.items.filter(function(i){return i.id!==id;});renderMgmt();renderMenuGrid();logAct('del','حذف صنف: '+(item?item.name:''),'');toast('🗑️ تم الحذف');}
+function prevImg(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var img=document.getElementById('aiPrev');img.src=e.target.result;img.style.display='block';};r.readAsDataURL(f);}
+function saveItem(){var name=document.getElementById('aiN').value.trim(),price=parseFloat(document.getElementById('aiP').value),cat=document.getElementById('aiC').value,emoji=document.getElementById('aiE').value||'🍽️';var imgEl=document.getElementById('aiPrev');var img=imgEl.style.display!=='none'?imgEl.src:null;if(!name||!price){toast('❌ أدخل الاسم والسعر');return;}if(S.editItemId){var item=S.items.find(function(i){return i.id===S.editItemId;});if(item)Object.assign(item,{name:name,price:price,cat:cat,emoji:emoji,img:img});toast('✅ تم تحديث '+name);}else{S.items.push({id:Date.now(),name:name,cat:cat,price:price,emoji:emoji,avail:true,img:img,hot:false});toast('✅ تم إضافة '+name);}closeOv('ovAddItem');renderMgmt();renderMenuGrid();}
+
+// ── EMPLOYEES ──
+var RC={admin:'ra',manager:'rm',cashier:'rc',waiter:'rw',kitchen:'rk'};
+var RA={admin:'مدير النظام',manager:'مدير',cashier:'كاشير',waiter:'نادل',kitchen:'مطبخ'};
+function renderEmps(list){var el=document.getElementById('empB');if(!el)return;var items=list||S.emps;el.innerHTML=items.map(function(e){return '<tr><td><div style="display:flex;align-items:center;gap:8px"><div class="eav">'+e.name[0]+'</div>'+e.name+'</div></td><td><span class="rtag '+(RC[e.role]||'rc')+'">'+( RA[e.role]||e.role)+'</span></td><td dir="ltr" style="font-size:12px;text-align:right">'+e.phone+'</td><td style="font-size:12px;color:var(--t3)">'+e.start+'</td><td><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px"><span style="width:7px;height:7px;border-radius:50%;background:'+(e.active?'var(--green)':'var(--t4)')+';display:inline-block"></span>'+(e.active?'نشط':'متوقف')+'</span></td><td><div style="display:flex;gap:5px"><button class="btn btn-gh btn-xs" onclick="togEmp('+e.id+')">'+(e.active?'تعطيل':'تفعيل')+'</button><button class="btn btn-xs" style="border:1.5px solid var(--red);color:var(--red);background:transparent" onclick="delEmp('+e.id+')">حذف</button></div></td></tr>';}).join('');}
+function filtEmp(q){var ql=q.toLowerCase();renderEmps(S.emps.filter(function(e){return e.name.toLowerCase().indexOf(ql)>=0;}));}
+function togEmp(id){var e=S.emps.find(function(x){return x.id===id;});if(e)e.active=!e.active;renderEmps();}
+function delEmp(id){var e=S.emps.find(function(x){return x.id===id;});if(!confirm('حذف "'+( e?e.name:'?')+'"؟'))return;S.emps=S.emps.filter(function(x){return x.id!==id;});renderEmps();renderChgEmpSel();logAct('del','حذف موظف: '+(e?e.name:''),'');toast('🗑️ '+(e?e.name:''));}
+function saveEmp(){var n=document.getElementById('aeN').value.trim(),p=document.getElementById('aeP').value.trim(),r=document.getElementById('aeR').value,pas=document.getElementById('aePas').value;if(!n||!p){toast('❌ أدخل الاسم والهاتف');return;}S.emps.push({id:Date.now(),name:n,role:r,pass:pas||'1234',phone:p,start:new Date().toISOString().split('T')[0],active:true,shiftIn:null,totalH:0});closeOv('ovAddEmp');renderEmps();renderChgEmpSel();toast('✅ تم إضافة '+n);}
+function renderChgEmpSel(){var sel=document.getElementById('chgEmpSel');if(!sel)return;sel.innerHTML=S.emps.map(function(e){return '<option value="'+e.id+'">'+e.name+'</option>';}).join('');}
+
+// ── CUSTOMERS ──
+function calcLoyaltyTier(pts){if(pts>=1000)return{label:'💎 بلاتيني',cls:'lb-platinum',next:null,pct:100};if(pts>=500)return{label:'🥇 ذهبي',cls:'lb-gold',next:1000,pct:Math.round((pts-500)/5)};if(pts>=200)return{label:'🥈 فضي',cls:'lb-silver',next:500,pct:Math.round((pts-200)/3)};return{label:'🥉 برونزي',cls:'lb-bronze',next:200,pct:Math.round(pts/2)};}
+function renderCusts(list){
+  var el=document.getElementById('custEl');var items=list||S.custs;
+  el.innerHTML=items.map(function(c){var tier=calcLoyaltyTier(c.pts);return '<div class="cust-card"><div class="cuav">'+c.name[0]+'</div><div style="flex:1"><div class="cu-nm">'+c.name+'</div><div class="cu-ph">'+c.phone+'</div>'+(c.note?'<div class="cu-nt">⚠️ '+c.note+'</div>':'')+'<div style="display:flex;align-items:center;gap:7px;margin-top:5px"><span class="loyalty-badge '+tier.cls+'">'+tier.label+'</span><span style="font-size:11px;color:var(--t3)">'+c.ords+' طلب</span></div>'+(tier.next?'<div class="loyalty-bar" style="margin-top:5px"><div class="loyalty-fill" style="width:'+tier.pct+'%"></div></div>':'')+'</div><div><div class="pts-tag">⭐ '+c.pts+' نقطة</div><div style="display:flex;gap:5px;margin-top:7px"><button class="btn btn-gh btn-xs" onclick="toast(\''+c.ords+' طلب\')">السجل</button><button class="wa-btn" onclick="openWaCustomer('+c.id+')" style="padding:5px 9px;font-size:11px">📱</button><button class="btn btn-xs" style="border:1.5px solid var(--red);color:var(--red);background:transparent" onclick="delCust('+c.id+')">حذف</button></div></div></div>';}).join('');
+}
+function filtCust(q){var ql=q.toLowerCase();renderCusts(S.custs.filter(function(c){return c.name.toLowerCase().indexOf(ql)>=0||c.phone.indexOf(ql)>=0;}));}
+function delCust(id){var c=S.custs.find(function(x){return x.id===id;});if(!confirm('حذف "'+( c?c.name:'?')+'"؟'))return;S.custs=S.custs.filter(function(x){return x.id!==id;});renderCusts();toast('🗑️ '+(c?c.name:''));}
+function saveCust(){var n=document.getElementById('acN').value.trim(),p=document.getElementById('acP').value.trim(),nt=document.getElementById('acNt').value.trim();if(!n||!p){toast('❌ أدخل الاسم والهاتف');return;}S.custs.push({id:Date.now(),name:n,phone:p,note:nt,pts:0,ords:0});closeOv('ovAddCust');renderCusts();toast('✅ تم إضافة '+n);}
+
+// ── SHIFTS ──
+function renderShifts(){
+  var active=S.emps.filter(function(e){return e.shiftIn;}).length;
+  var ss=document.getElementById('shiftStats');
+  if(ss)ss.innerHTML='<div class="ds dge" style="padding:14px"><div class="ds-top"><div class="ds-ico ge">🟢</div></div><div class="ds-val">'+active+'</div><div class="ds-lbl">نشطون الآن</div></div><div class="ds db" style="padding:14px"><div class="ds-top"><div class="ds-ico b">👥</div></div><div class="ds-val">'+S.emps.length+'</div><div class="ds-lbl">إجمالي الموظفين</div></div><div class="ds dg" style="padding:14px"><div class="ds-top"><div class="ds-ico g">⏰</div></div><div class="ds-val">'+(S.emps.length-active)+'</div><div class="ds-lbl">خارج الدوام</div></div>';
+  var cards=document.getElementById('shiftCards');if(!cards)return;cards.innerHTML='';
+  S.emps.forEach(function(e){
+    var isIn=e.shiftIn!==null;
+    var inTime=isIn?new Date(e.shiftIn).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}):'—';
+    var diff=isIn?Math.floor((Date.now()-e.shiftIn)/60000):0;
+    var card=document.createElement('div');card.className='shift-card';
+    card.innerHTML=
+      '<div class="shift-hd">'+
+        '<div class="shift-ei">'+
+          '<span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;background:'+(isIn?'var(--green)':'var(--t4)')+';box-shadow:'+(isIn?'0 0 6px var(--green)':'none')+'"></span>'+
+          '<div class="shift-av">'+e.name[0]+'</div>'+
+          '<div><div class="shift-nm">'+e.name+'</div><div class="shift-rl">'+(RA[e.role]||e.role)+'</div></div>'+
+        '</div>'+
+        '<button class="sib '+(isIn?'out':'in')+'" onclick="shiftAction('+e.id+')">'+(isIn?'🔴 خروج':'🟢 دخول')+'</button>'+
+      '</div>'+
+      '<div class="shift-times">'+
+        '<div class="stbox"><div class="stb-l">وقت الدخول</div><div class="stb-v">'+inTime+'</div></div>'+
+        '<div class="stbox"><div class="stb-l">إجمالي الساعات</div><div class="stb-v">'+e.totalH+' س</div></div>'+
+      '</div>'+
+      '<div class="sdur"><div class="sdur-l">مدة المناوبة</div><div class="sdur-v" id="sdur-'+e.id+'">'+(isIn?Math.floor(diff/60)+'س '+diff%60+'د':'—')+'</div></div>';
+    cards.appendChild(card);
+  });
+}
+
+function shiftAction(empId){
+  S._pendingShiftEmp=empId;S._shiftPin='';
+  _updateShiftDots();
+  var e=S.emps.find(function(x){return x.id===empId;});
+  var t=document.getElementById('shiftPinName');if(t&&e)t.textContent=e.name;
+  var er=document.getElementById('shiftPinErr');if(er)er.style.display='none';
+  var ov=document.getElementById('ovShiftPin');if(ov)ov.classList.add('open');
+}
+function shiftPinPress(n){
+  if(!S._shiftPin)S._shiftPin='';
+  if(S._shiftPin.length>=4)return;
+  S._shiftPin+=n;_updateShiftDots();
+  if(S._shiftPin.length===4)setTimeout(confirmShiftPin,180);
+}
+function shiftPinDel(){S._shiftPin=(S._shiftPin||'').slice(0,-1);_updateShiftDots();}
+function _updateShiftDots(){
+  for(var i=0;i<4;i++){var d=document.getElementById('spd'+i);if(d)d.classList.toggle('filled',i<(S._shiftPin||'').length);}
+}
+function confirmShiftPin(){
+  var e=S.emps.find(function(x){return x.id===S._pendingShiftEmp;});
+  if(!e)return;
+  var er=document.getElementById('shiftPinErr');
+  if(S._shiftPin===e.pass||S._shiftPin===OFFICE_PASS){
+    var ov=document.getElementById('ovShiftPin');if(ov)ov.classList.remove('open');
+    if(e.shiftIn){
+      var mins=Math.floor((Date.now()-e.shiftIn)/60000);
+      e.totalH=Math.round((e.totalH||0)+mins/60*10)/10;
+      e.shiftIn=null;toast('👋 خروج '+e.name);
+    } else {e.shiftIn=Date.now();toast('✅ دخول '+e.name);}
+    logAct('login',(e.shiftIn?'دخول':'خروج')+': '+e.name,'');
+    S._shiftPin='';renderShifts();
+  } else {
+    if(er)er.style.display='block';
+    S._shiftPin='';
+    setTimeout(function(){_updateShiftDots();if(er)er.style.display='none';},1000);
+  }
+}
+
+// ── RESERVATIONS ──
+function renderResList(list){
+  var el=document.getElementById('resList');if(!el)return;
+  var items=list||S.reservations;
+  if(!items.length){el.innerHTML='<div style="text-align:center;color:var(--t3);padding:40px;font-size:16px">لا يوجد حجوزات</div>';return;}
+  var today=new Date();
+  el.innerHTML=items.map(function(r){
+    var resDate=new Date(r.date+'T'+r.time);
+    var isNow=Math.abs(resDate-today)<3600000&&resDate>today;
+    return '<div class="res-card '+(isNow?'now':'upcoming')+'"><div class="res-av">'+(isNow?'🟢':'📅')+'</div><div style="flex:1"><div class="res-name">'+r.name+'</div><div class="res-meta">'+r.phone+' · '+r.pax+' أشخاص'+(r.table?' · طاولة '+r.table:'')+(r.note?' · '+r.note:'')+'</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px"><div class="res-time-badge '+(isNow?'now-badge':'')+'">'+r.date+' ⏰ '+r.time+'</div><span class="badge '+(r.status==='confirmed'?'b-green':'b-gold')+'">'+(r.status==='confirmed'?'مؤكد':'انتظار')+'</span></div><div style="display:flex;gap:6px;margin-right:8px"><button class="wa-btn" onclick="openWaForRes('+r.id+')">📱</button><button class="btn btn-red btn-xs" onclick="delRes('+r.id+')">حذف</button></div></div>';
+  }).join('');
+}
+function filterRes(f,btn){document.querySelectorAll('.res-page .btn').forEach(function(b){b.classList.remove('btn-gold');b.classList.add('btn-gh');});if(btn){btn.classList.remove('btn-gh');btn.classList.add('btn-gold');}var today=new Date().toISOString().split('T')[0];var filtered=f==='today'?S.reservations.filter(function(r){return r.date===today;}):S.reservations;renderResList(filtered);}
+function saveRes(){
+  var name=document.getElementById('resName').value.trim(),phone=document.getElementById('resPhone').value.trim(),date=document.getElementById('resDate').value,time=document.getElementById('resTime').value,pax=parseInt(document.getElementById('resPax').value)||2,tbl=parseInt(document.getElementById('resTbl').value)||0,note=document.getElementById('resNote').value.trim();
+  if(!name||!phone||!date||!time){toast('❌ أدخل الاسم والهاتف والتاريخ والوقت');return;}
+  S.reservations.unshift({id:Date.now(),name:name,phone:phone,date:date,time:time,pax:pax,table:tbl,note:note,status:'confirmed'});
+  if(tbl>=1&&tbl<=200){S.tblSt[tbl]='res';renderTables();renderTblSel();}
+  closeOv('ovAddRes');renderResList();logAct('edit','حجز جديد: '+name,date+' '+time);toast('✅ تم حجز '+name);
+  document.getElementById('resDate').value=new Date().toISOString().split('T')[0];
+}
+function delRes(id){var r=S.reservations.find(function(x){return x.id===id;});if(!confirm('حذف حجز '+(r?r.name:'')+'؟'))return;S.reservations=S.reservations.filter(function(x){return x.id!==id;});renderResList();toast('🗑️ تم حذف الحجز');}
+
+// ── WHATSAPP ──
+function openWaForRes(id){var r=S.reservations.find(function(x){return x.id===id;});if(!r)return;var msg='مرحباً '+r.name+' 👋\n\nتأكيد حجزكم في Castle View\n📅 '+r.date+'\n⏰ '+r.time+'\n👥 '+r.pax+' أشخاص'+(r.table?'\n🪑 طاولة '+r.table:'')+'\n\nنتشرف بخدمتكم 🌟';document.getElementById('waPhone').value=r.phone.replace(/^0/,'962');document.getElementById('waMsg').textContent=msg;openOv('ovWa');}
+function openWaForInv(id){var inv=S.invs.find(function(x){return x.id===id;});if(!inv)return;var lines=inv.items?inv.items.map(function(it){return it.qty+'× '+it.name+' — '+(it.price*it.qty).toFixed(3)+' د.أ';}).join('\n'):'';var msg='🧾 فاتورتكم من Castle View\n'+inv.id+'\n\n'+lines+'\n\nالإجمالي: '+inv.amount+' د.أ\n\nشكراً لزيارتكم 🌟';document.getElementById('waPhone').value='';document.getElementById('waMsg').textContent=msg;openOv('ovWa');}
+function openWaCustomer(id){var c=S.custs.find(function(x){return x.id===id;});if(!c)return;var msg='مرحباً '+c.name+' 👋\n\nرصيد نقاطك: ⭐ '+c.pts+' نقطة\n\nنتشوق لرؤيتكم في Castle View 🌟';document.getElementById('waPhone').value=c.phone.replace(/^0/,'962');document.getElementById('waMsg').textContent=msg;openOv('ovWa');}
+function sendWa(){var phone=document.getElementById('waPhone').value.trim().replace(/[\s+]/g,''),msg=document.getElementById('waMsg').textContent;if(!phone){toast('❌ أدخل رقم الهاتف');return;}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');closeOv('ovWa');toast('📱 تم فتح واتساب');}
+
+// ── REFUND ──
+function loadRefundInv(id){var inv=S.invs.find(function(x){return x.id===id;});var el=document.getElementById('refundItems');if(!el)return;if(!inv){el.innerHTML='';return;}el.innerHTML='<div style="background:var(--bg3);border-radius:10px;padding:11px;margin-bottom:10px"><div style="font-size:12px;color:var(--t3);margin-bottom:7px">اختر الأصناف:</div>'+(inv.items?inv.items.map(function(it,i){return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bg4)"><input type="checkbox" id="ri'+i+'" value="'+(it.price*it.qty).toFixed(3)+'"><label for="ri'+i+'" style="flex:1;font-size:13px;cursor:pointer">'+it.qty+'× '+it.name+'</label><span style="color:var(--gold);font-weight:700;font-size:13px">'+(it.price*it.qty).toFixed(3)+' د.أ</span></div>';}).join(''):'')+'</div>';}
+function confirmRefund(){if(!S.user||['admin','manager'].indexOf(S.user.role)<0){toast('🔒 للمدير فقط');return;}var invId=document.getElementById('refInvId').value.trim();if(!invId){toast('❌ أدخل رقم الفاتورة');return;}var checks=document.querySelectorAll('#refundItems input[type=checkbox]:checked');if(!checks.length){toast('❌ اختر أصناف للإرجاع');return;}var total=0;checks.forEach(function(cb){total+=parseFloat(cb.value)||0;});var reason=document.getElementById('refReason').value;logAct('del','إرجاع: '+invId,'السبب: '+reason+' — '+total.toFixed(3)+' د.أ');closeOv('ovRefund');document.getElementById('refInvId').value='';document.getElementById('refundItems').innerHTML='';toast('✅ تم تسجيل الإرجاع — '+total.toFixed(3)+' د.أ');}
+
+// ── ACTIVITY LOG ──
+function logAct(type,msg,sub){S.actLog.unshift({type:type,msg:msg,sub:sub||'',time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}),user:S.user?S.user.name:'—'});if(S.actLog.length>200)S.actLog.pop();}
+var LOG_DOTS={pay:'ld-pay',disc:'ld-disc',del:'ld-del',edit:'ld-edit',login:'ld-login'};
+function renderLog(type){var el=document.getElementById('logList');if(!el)return;var list=type&&type!=='all'?S.actLog.filter(function(l){return l.type===type;}):S.actLog;if(!list.length){el.innerHTML='<div style="text-align:center;color:var(--t3);padding:30px">لا يوجد نشاط</div>';return;}el.innerHTML=list.map(function(l){return '<div class="log-row"><div class="log-dot '+(LOG_DOTS[l.type]||'ld-edit')+'"></div><div><div class="log-msg">'+l.msg+'</div><div class="log-sub">'+l.user+(l.sub?' — '+l.sub:'')+'</div></div><div class="log-time">'+l.time+'</div></div>';}).join('');}
+function filterLog(type,btn){document.querySelectorAll('#ovLog .btn').forEach(function(b){b.classList.remove('btn-gold');b.classList.add('btn-gh');});if(btn){btn.classList.remove('btn-gh');btn.classList.add('btn-gold');}renderLog(type);}
+
+// ── EOD ──
+function openEOD(){
+  var totalRev=S.invs.reduce(function(s,inv){return s+parseFloat(inv.amount||0);},0);
+  var cashOrds=S.invs.filter(function(i){return i.method==='كاش';}).length;
+  var cardOrds=S.invs.filter(function(i){return i.method==='بطاقة';}).length;
+  var today=new Date().toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('eodContent').innerHTML=
+    '<div class="eod-section"><div class="eod-title">📅 '+today+'</div>'+
+    '<div class="eod-grid">'+
+    '<div class="eod-stat"><div class="eod-val">'+totalRev.toFixed(3)+'</div><div class="eod-lbl">إجمالي المبيعات (د.أ)</div></div>'+
+    '<div class="eod-stat"><div class="eod-val">'+S.invs.length+'</div><div class="eod-lbl">عدد الطلبات</div></div>'+
+    '<div class="eod-stat"><div class="eod-val">'+(S.invs.length?Math.round(totalRev/S.invs.length*1000)/1000:0)+'</div><div class="eod-lbl">متوسط الطلب (د.أ)</div></div>'+
+    '</div></div>'+
+    '<div class="eod-section"><div class="eod-title">💳 طرق الدفع</div>'+
+    '<div class="eod-grid">'+
+    '<div class="eod-stat"><div class="eod-val">'+cashOrds+'</div><div class="eod-lbl">كاش</div></div>'+
+    '<div class="eod-stat"><div class="eod-val">'+cardOrds+'</div><div class="eod-lbl">بطاقة</div></div>'+
+    '<div class="eod-stat"><div class="eod-val">'+(S.invs.length-cashOrds-cardOrds)+'</div><div class="eod-lbl">أخرى</div></div>'+
+    '</div></div>'+
+    '<div style="display:flex;gap:9px;margin-top:14px">'+
+    '<button class="btn btn-gold" style="flex:1;justify-content:center" onclick="printEOD()">🖨️ طباعة</button>'+
+    '<button class="btn btn-gh" onclick="closeOv(\'ovEOD\')">إغلاق</button>'+
+    '</div>';
+  openOv('ovEOD');
+}
+function printEOD(){
+  var el=document.getElementById('eodContent');
+  var c=el?el.innerText:'لا يوجد بيانات';
+  _printText('CASTLE VIEW - تقرير نهاية اليوم\n'+new Date().toLocaleDateString('ar-SA')+'\n\n'+c);
+}
+
+// ── CUSTOMER SCREEN ──
+function openCustScreen(){
+  var items=S.cart;var g=parseFloat((document.getElementById('tGrand').textContent||'0').replace(/[^\d.]/g,''))||0;
+  document.getElementById('csTotal').textContent=g.toFixed(3);
+  document.getElementById('csItems').innerHTML=items.map(function(i){return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bg4);font-size:15px"><span>'+i.qty+'× '+i.name+'</span><span style="color:var(--gold);font-weight:700">'+(i.price*i.qty).toFixed(3)+' د.أ</span></div>';}).join('');
+  document.getElementById('custScreen').style.display='flex';
+}
+
+// ── MODALS ──
+function openOv(id){document.getElementById(id).classList.add('open');}
+function closeOv(id){document.getElementById(id).classList.remove('open');}
+// Safe modal close on backdrop click
+document.querySelectorAll('.ov').forEach(function(o){
+  if(o) o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('open');});
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    document.querySelectorAll('.ov.open').forEach(function(o){o.classList.remove('open');});
+    document.getElementById('offGate').classList.remove('open');
+    document.getElementById('custScreen').style.display='none';
+    if(isMob())closeCart();
+  }
+});
+
+// ── TOAST ──
+function toast(msg){var c=document.getElementById('tsts');var el=document.createElement('div');el.className='tst';el.textContent=msg;c.appendChild(el);setTimeout(function(){el.remove();},3000);}
+
+// Init reservations date
+setTimeout(function(){
+  var d=document.getElementById('resDate');
+  if(d)d.value=new Date().toISOString().split('T')[0];
+},500);
+
+console.log('🍽️ Castle View POS v6 — Ready');
+
+console.log('🌹 Castle View POS — Fairmont Edition Ready');
+
+</script>
+</body>
+</html>
